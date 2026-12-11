@@ -1,0 +1,1179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TheChess v9</title>
+  <link rel="icon" href="icons/favicon.ico?v=4" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=4">
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=4">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=IM+Fell+English:ital@0;1&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="online.css">
+  <link rel="stylesheet" href="buttons.css">
+  <link rel="stylesheet" href="modals.css">
+  <link rel="stylesheet" href="topbar.css">
+  <link rel="stylesheet" href="fullpage.css">
+  <link rel="stylesheet" href="review.css">
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="draw.css">
+  <link rel="stylesheet" href="captured.css">
+  <link rel="stylesheet" href="myprofile.css">
+  <link rel="stylesheet" href="pieces.css">
+  <link rel="stylesheet" href="online-ui.css">
+  <link rel="stylesheet" href="settings.css">
+  <link rel="stylesheet" href="no-bg-photo.css">
+  <link rel="stylesheet" href="checker-bg.css">
+  <style>
+/* ===== Start page: one play panel ===== */
+.landing { padding-top: 6rem; padding-bottom: 3rem; }
+.landing-inner.home-wide {
+  max-width: none;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 5rem;
+  align-items: center;
+}
+#playPanel { order: 0; }
+.home-intro { padding-left: 0; }
+@media (max-width: 900px) {
+  .landing-inner.home-wide { grid-template-columns: 1fr; gap: 2rem; max-width: 440px; }
+  .home-intro { padding-left: 0; }
+}
+.home-intro .lede { margin: 0 0 1.4rem; max-width: 30ch; }
+.landing-inner.home-wide h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin-bottom: 1rem; }
+
+#playPanel {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+/* flat reset: beats the old bevelled/gold button sheets */
+#playPanel button {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  text-align: center;
+  font: 500 0.9rem var(--font);
+  color: var(--ink-soft);
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+#playPanel button:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+
+/* Online | Computer switch */
+#playPanel .pp-switch {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+  padding: 0; margin-bottom: 1.4rem;
+  border-bottom: 1px solid rgba(196, 190, 168, 0.18);
+}
+#playPanel .pp-switch button { padding: 0.75rem 0; border-radius: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; font: 600 0.82rem var(--display); letter-spacing: 0.08em; }
+#playPanel .pp-switch button:hover { color: var(--ink); }
+#playPanel .pp-switch button.on { border-bottom-color: var(--ember); color: #f8f0e0; }
+
+/* selectable tiles (categories, time controls, modes) */
+#playPanel #catTabs, #playPanel .pp-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0 0 6px; }
+#playPanel #tcChips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0; }
+#playPanel #timeChoices { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; padding: 0; margin: 0; background: none; border: 0; }
+#playPanel #catTabs button,
+#playPanel #tcChips button,
+#playPanel .pp-modes button,
+#playPanel #timeChoices button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem;
+  padding: 0.7rem 0.2rem;
+  border: 1px solid rgba(196, 190, 168, 0.16);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.02);
+  text-decoration: none; text-transform: none; letter-spacing: 0;
+}
+#playPanel #catTabs button:hover, #playPanel #tcChips button:hover,
+#playPanel .pp-modes button:hover, #playPanel #timeChoices button:hover { border-color: rgba(201, 189, 152, 0.5); color: var(--ink); }
+#playPanel #catTabs button.active, #playPanel #tcChips button.active,
+#playPanel .pp-modes button.active, #playPanel #timeChoices button.active {
+  border-color: var(--ember); background: rgba(201, 189, 152, 0.12); color: #f8f0e0; box-shadow: none;
+}
+#playPanel #catTabs button { font: 600 0.8rem var(--display); letter-spacing: 0.06em; }
+#playPanel #catTabs button small { font: 600 1.1rem var(--mono); letter-spacing: 0; color: var(--ember); opacity: 1; }
+#playPanel #tcChips button { font: 600 1rem var(--mono); padding: 0.85rem 0; }
+#playPanel #tcChips button small { display: none; }
+#playPanel #timeChoices button { font: 500 0.82rem var(--mono); padding: 0.6rem 0; }
+
+/* labels */
+#playPanel .option-group { margin-top: 1.1rem; }
+#playPanel .option-group:first-child { margin-top: 0; }
+#playPanel .option-group > label, #playPanel .pp-label {
+  display: block; margin: 1.1rem 0 0.45rem;
+  font: 500 0.85rem var(--font); color: var(--muted); letter-spacing: 0; text-transform: none;
+}
+#playPanel .pp-label:first-child { margin-top: 0; }
+#playPanel .legacy-mode { display: none !important; }
+#playPanel .lesson-select { width: 100%; }
+
+/* primary action */
+#playPanel .pp-primary {
+  display: block; width: 100%; margin-top: 1.1rem; padding: 0.95rem 1rem;
+  border-radius: 6px; background: #d8cdab; color: #17130d;
+  font: 700 0.88rem var(--display); letter-spacing: 0.12em; text-transform: uppercase;
+  box-shadow: none; text-shadow: none;
+}
+#playPanel .pp-primary:hover { background: #ebe2c6; color: #17130d; }
+#playPanel .pp-primary:active { transform: scale(0.99); }
+#playPanel .pp-primary.searching { background: transparent; color: #d8cdab; border: 1px solid var(--ember); }
+#playPanel .quick-play-status { margin: 0.6rem 0 0; text-align: center; font-size: 0.85rem; color: var(--ink-soft); min-height: 0; }
+#playPanel .quick-play-status:empty { display: none; }
+
+/* invites + friends */
+#playPanel .pp-sub { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid rgba(196, 190, 168, 0.12); }
+#playPanel .pp-sub h3 { font: 500 0.85rem var(--font); color: var(--muted); margin-bottom: 0.3rem; }
+#playPanel .profile-list { margin: 0 0 0.9rem; }
+#playPanel .pp-ghost {
+  display: block; width: 100%; padding: 0.7rem;
+  border: 1px solid rgba(196, 190, 168, 0.2); border-radius: 6px; font: 600 0.78rem var(--display); letter-spacing: 0.08em;
+}
+#playPanel .pp-ghost:hover { border-color: var(--ember); color: #f8f0e0; }
+#playPanel .mini-accept, #playPanel .mini-decline {
+  padding: 0.3rem 0.7rem; border: 1px solid rgba(196, 190, 168, 0.3); border-radius: 4px; font: 600 0.7rem var(--display);
+}
+#playPanel .mini-accept:hover { border-color: var(--ember); color: #fff; }
+
+/* Elo next to the player names during a game */
+.elo-chip { display: block; margin-top: 0.1rem; font: 600 0.72rem var(--mono); color: var(--ember); letter-spacing: 0.04em; }
+.elo-chip:empty { display: none; }
+
+/* ===== Friends page title / Settings ===== */
+.ol-page-title { font: 700 1.3rem var(--display); letter-spacing: 0.04em; color: #f8f0e0; margin-bottom: 1.1rem; }
+:is(#profileModal, #settingsModal) .sw-card > .ol-page-title { width: min(560px, 100%); }
+#profileModal .ol-tabs { display: grid; grid-template-columns: repeat(2, 1fr); }
+#settingsModal .settings-profile-edit { margin-top: 1.6rem; }
+#settingsModal .settings-section { margin-top: 2rem; }
+#settingsModal .settings-section .theme-grid { margin-top: 0.6rem; }
+#settingsModal .settings-loggedout .start-button { margin-top: 0.6rem; }
+
+/* ===== Play menu (top bar) ===== */
+.play-menu-wrap { position: relative; display: inline-block; }
+.play-menu {
+  position: absolute; top: calc(100% + 8px); left: 0; min-width: 170px; z-index: 80;
+  padding: 0.4rem; background: rgba(14, 13, 12, 0.97); border-radius: 6px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6); display: flex; flex-direction: column;
+}
+.play-menu.hidden { display: none !important; }
+.play-menu button {
+  all: unset; box-sizing: border-box; cursor: pointer; padding: 0.7rem 0.9rem; border-radius: 4px;
+  font: 700 0.85rem var(--display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft);
+}
+.play-menu button:hover, .play-menu button:focus-visible { background: rgba(201, 189, 152, 0.12); color: #fff; outline: none; }
+#homePlayBtn.open .dropdown-arrow { transform: rotate(180deg); }
+#playPanel .pp-title { font: 700 1.4rem var(--display); letter-spacing: 0.04em; color: #f8f0e0; margin: 0 0 1.4rem; }
+
+/* computer games have no clock setting */
+#paneOffline #timeGroup, #inTimeBlock { display: none !important; }
+
+/* ===== plain-word buttons: no squares, no borders ===== */
+#playPanel .pp-switch { display: flex; gap: 1.4rem; border: 0; margin-bottom: 1.6rem; }
+#playPanel .pp-switch button { padding: 0.2rem 0; border: 0; margin: 0; background: none; font: 700 0.95rem var(--display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+#playPanel .pp-switch button.on { color: #f8f0e0; background: none; text-decoration: underline; text-decoration-color: var(--ember); text-decoration-thickness: 2px; text-underline-offset: 8px; }
+
+#playPanel #catTabs, #playPanel #tcChips, #playPanel #timeChoices, #playPanel .pp-modes {
+  display: flex; flex-wrap: wrap; gap: 0.2rem 1.3rem; margin: 0 0 0.9rem; padding: 0; background: none; border: 0;
+}
+#playPanel #catTabs button, #playPanel #tcChips button, #playPanel .pp-modes button, #playPanel #timeChoices button {
+  display: inline-flex; flex-direction: row; align-items: baseline; gap: 0.5rem;
+  padding: 0.3rem 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+  color: var(--ink-soft); text-decoration: none; text-underline-offset: 7px;
+}
+#playPanel #catTabs button:hover, #playPanel #tcChips button:hover, #playPanel .pp-modes button:hover, #playPanel #timeChoices button:hover {
+  border: 0; background: none; color: #fff; text-decoration: none; box-shadow: inset 0 -2px 0 rgba(201,189,152,.45);
+}
+#playPanel #catTabs button.active, #playPanel #tcChips button.active, #playPanel .pp-modes button.active, #playPanel #timeChoices button.active {
+  border: 0; background: none; color: #fff; text-decoration: none; box-shadow: inset 0 -2px 0 var(--ember);
+}
+#playPanel #catTabs button { font: 700 0.95rem var(--display); letter-spacing: 0.06em; }
+#playPanel #catTabs button small { font: 500 0.8rem var(--mono); color: var(--ember); }
+#playPanel #tcChips button { font: 600 1.15rem var(--mono); padding: 0.3rem 0; }
+
+#playPanel .pp-primary {
+  display: inline-block; width: auto; margin-top: 1.2rem; padding: 0.3rem 0;
+  border: 0; border-radius: 0; background: none; color: #f8f0e0;
+  font: 700 1.1rem var(--display); letter-spacing: 0.14em; text-transform: uppercase; text-align: left;
+  text-decoration: underline; text-decoration-color: var(--ember); text-decoration-thickness: 2px; text-underline-offset: 9px;
+}
+#playPanel .pp-primary:hover { background: none; color: var(--ember); }
+#playPanel .pp-primary.searching { background: none; border: 0; color: var(--ember); }
+#playPanel .quick-play-status { text-align: left; }
+
+#playPanel .pp-sub { border-top: 0; padding-top: 0.4rem; margin-top: 1.6rem; }
+#playPanel .pp-ghost { display: inline-block; width: auto; padding: 0.3rem 0; border: 0; border-radius: 0; text-align: left; font: 700 0.85rem var(--display); letter-spacing: 0.1em; text-transform: uppercase; }
+#playPanel .pp-ghost:hover { background: none; color: #fff; text-decoration: underline; text-underline-offset: 7px; }
+
+/* ===== Top bar: Play + Puzzles on the left, plain words, colour ===== */
+#landingTopbar { display: flex; align-items: center; }
+#landingTopbar .top-nav { display: flex; align-items: center; gap: 0.2rem; margin: 0 auto 0 2.2rem; }
+#landingTopbar button.setup-btn {
+  border: 0; border-radius: 0; background: none; box-shadow: none; min-height: 0;
+  padding: 0.5rem 0.75rem; font: 700 0.9rem var(--display); letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-soft); text-underline-offset: 8px; text-decoration-thickness: 2px;
+}
+#landingTopbar button.setup-btn:hover, #landingTopbar button.setup-btn.open { background: none; text-decoration: underline; }
+#landingTopbar #homePlayBtn { color: #9ccc5a; }
+#landingTopbar #homePuzzlesBtn { color: #f0a04b; }
+#landingTopbar #homeSettingsBtn, #landingTopbar #authBtn { color: #cfc6b0; }
+#landingTopbar #homePlayBtn:hover, #landingTopbar #homePlayBtn.open { text-decoration-color: #9ccc5a; color: #b6e06f; }
+#landingTopbar #homePuzzlesBtn:hover { text-decoration-color: #f0a04b; color: #ffb866; }
+#landingTopbar #homeSettingsBtn:hover, #landingTopbar #authBtn:hover { text-decoration-color: #cfc6b0; color: #fff; }
+@media (max-width: 640px) { #landingTopbar .top-nav { margin-left: 0.8rem; } #landingTopbar .site-logo .logo-text { display: none; } }
+
+/* menu: no box, just coloured words */
+.play-menu { background: none; box-shadow: none; padding: 0.2rem 0; min-width: 0; text-shadow: 0 1px 8px #000, 0 0 18px #000; }
+.play-menu button { padding: 0.5rem 0.75rem; border-radius: 0; font-size: 0.9rem; }
+.play-menu button[data-pane=Online] { color: #9ccc5a; }
+.play-menu button[data-pane=Offline] { color: #6fb1e8; }
+.play-menu button:hover, .play-menu button:focus-visible { background: none; text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 2px; }
+.play-menu button[data-pane=Online]:hover { color: #b6e06f; }
+.play-menu button[data-pane=Offline]:hover { color: #94c9f2; }
+
+/* colour wash behind the start page */
+.landing::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(55% 50% at 88% 45%, rgba(120, 175, 70, 0.18), transparent 70%),
+    radial-gradient(50% 45% at 8% 92%, rgba(235, 140, 50, 0.16), transparent 70%),
+    radial-gradient(45% 40% at 55% 0%, rgba(80, 145, 215, 0.15), transparent 70%);
+}
+
+/* colourful panel */
+#paneOnline .pp-title { color: #9ccc5a; }
+#paneOffline .pp-title { color: #6fb1e8; }
+#playPanel #catTabs button[data-cat=bullet] { --c: #f2c14e; }
+#playPanel #catTabs button[data-cat=blitz]  { --c: #ef8a3c; }
+#playPanel #catTabs button[data-cat=rapid]  { --c: #8fcf55; }
+#playPanel #catTabs button small { color: var(--c); }
+#playPanel #catTabs button.active { box-shadow: inset 0 -2px 0 var(--c); }
+#playPanel #catTabs button:hover { box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--c) 50%, transparent); }
+#playPanel #tcChips button.active { box-shadow: inset 0 -2px 0 #9ccc5a; color: #e9f7d0; }
+#playPanel .pp-modes button.active, #playPanel #timeChoices button.active { box-shadow: inset 0 -2px 0 #6fb1e8; color: #e3f2ff; }
+#playPanel #quickPlayBtn { color: #9ccc5a; text-decoration-color: #9ccc5a; }
+#playPanel #quickPlayBtn:hover { color: #b6e06f; }
+#playPanel #startGame { color: #6fb1e8; text-decoration-color: #6fb1e8; }
+#playPanel #startGame:hover { color: #94c9f2; }
+#playPanel .pp-ghost { color: #d9b46a; }
+#playPanel .pp-ghost:hover { color: #f0cf8a; }
+
+/* ===== Top bar: real coloured buttons, each its own colour ===== */
+#landingTopbar .top-nav { gap: 0.55rem; }
+#landingTopbar .setup-bar { gap: 0.55rem; }
+#landingTopbar button.setup-btn,
+.play-menu button {
+  --bg: #5b8def; --edge: #2f5ab5; --fg: #fff;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+  padding: 0.62rem 1.15rem; border: 0; border-radius: 7px;
+  background: var(--bg); color: var(--fg);
+  box-shadow: 0 3px 0 var(--edge), 0 6px 14px rgba(0, 0, 0, 0.35);
+  font: 700 0.8rem var(--display); letter-spacing: 0.08em; text-transform: uppercase;
+  text-decoration: none; text-shadow: none; min-height: 0; transform: translateY(0);
+  transition: transform 0.08s, box-shadow 0.08s, filter 0.15s;
+}
+#landingTopbar button.setup-btn:hover, #landingTopbar button.setup-btn.open,
+.play-menu button:hover, .play-menu button:focus-visible {
+  background: var(--bg); color: var(--fg); text-decoration: none; filter: brightness(1.1);
+}
+#landingTopbar button.setup-btn:active, .play-menu button:active {
+  transform: translateY(3px); box-shadow: 0 0 0 var(--edge), 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+#landingTopbar #homePlayBtn      { --bg: #7bb342; --edge: #467a1f; color: #fff; }
+#landingTopbar #homePuzzlesBtn   { --bg: #f08a24; --edge: #a95a0e; color: #fff; }
+#landingTopbar #homeSettingsBtn  { --bg: #4f8fe8; --edge: #2a5aa8; color: #fff; }
+#landingTopbar #authBtn          { --bg: #e0b43c; --edge: #8f6c12; color: #2a2008; }
+#landingTopbar #homePlayBtn:hover, #landingTopbar #homePlayBtn.open,
+#landingTopbar #homePuzzlesBtn:hover, #landingTopbar #homeSettingsBtn:hover, #landingTopbar #authBtn:hover { text-decoration: none; }
+#landingTopbar #homePlayBtn:hover, #landingTopbar #homePlayBtn.open { color: #fff; }
+#landingTopbar #homePuzzlesBtn:hover, #landingTopbar #homeSettingsBtn:hover { color: #fff; }
+#landingTopbar #authBtn:hover { color: #2a2008; }
+
+/* Play menu: two coloured buttons */
+.play-menu { gap: 0.5rem; padding: 0.5rem 0 0; min-width: 0; text-shadow: none; }
+.play-menu button { width: 100%; justify-content: flex-start; padding: 0.65rem 1.1rem; font-size: 0.8rem; }
+.play-menu button[data-pane=Online]   { --bg: #7bb342; --edge: #467a1f; color: #fff; }
+.play-menu button[data-pane=Offline]  { --bg: #4f8fe8; --edge: #2a5aa8; color: #fff; }
+.play-menu button[data-pane=Online]:hover, .play-menu button[data-pane=Offline]:hover { color: #fff; text-decoration: none; }
+#playPanel .mini-accept, #playPanel .mini-decline { padding: 0.2rem 0.4rem; border: 0; border-radius: 0; background: none; text-decoration: underline; text-underline-offset: 5px; }
+
+/* ===== Background image (chess-pieces-bg.jpg) ===== */
+.atmosphere { position: fixed; inset: 0; z-index: -2; background: #2a0508; overflow: hidden; }
+.atmosphere .war-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
+.atmosphere .video-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(20, 2, 4, 0.55) 0%, rgba(20, 2, 4, 0.25) 40%, rgba(20, 2, 4, 0.82) 100%); }
+
+/* ===== Online / Computer real buttons on the start page ===== */
+.home-modes { display: flex; flex-direction: column; gap: 0.85rem; width: min(100%, 300px); margin: 0 0 1.6rem; }
+.mode-btn {
+  --bg: #5b8def; --edge: #2f5ab5;
+  display: flex; flex-direction: column; align-items: center; gap: 0.15rem;
+  padding: 1rem 1.2rem; border: 0; border-radius: 9px; cursor: pointer;
+  background: var(--bg); color: #fff;
+  font: 700 1rem var(--display); letter-spacing: 0.1em; text-transform: uppercase;
+  box-shadow: 0 5px 0 var(--edge), 0 12px 24px rgba(0, 0, 0, 0.5);
+  transition: transform 0.08s, box-shadow 0.08s, filter 0.15s;
+}
+.mode-btn small { font: 500 0.78rem var(--font); letter-spacing: 0.02em; text-transform: none; opacity: 0.85; }
+.mode-btn.online   { --bg: #7bb342; --edge: #467a1f; }
+.mode-btn.computer { --bg: #4f8fe8; --edge: #2a5aa8; }
+.mode-btn:hover { filter: brightness(1.1); }
+.mode-btn:active { transform: translateY(5px); box-shadow: 0 0 0 var(--edge), 0 2px 8px rgba(0, 0, 0, 0.45); }
+.mode-btn:focus-visible { outline: 3px solid #ffd27a; outline-offset: 3px; }
+.mode-btn.on { filter: brightness(1.15); box-shadow: 0 5px 0 var(--edge), 0 0 0 3px rgba(255, 255, 255, 0.55), 0 12px 24px rgba(0, 0, 0, 0.5); }
+@media (prefers-reduced-motion: reduce) { .mode-btn { transition: none; } }
+
+/* ===== Make sure the buttons are always visible (beats other stylesheets) ===== */
+#landing .home-modes {
+  display: flex !important; visibility: visible !important; opacity: 1 !important;
+  position: relative; z-index: 5; flex-direction: column; gap: 0.85rem; width: min(100%, 320px); margin: 1.2rem 0 1.6rem;
+}
+#landing .home-modes .mode-btn {
+  display: flex !important; visibility: visible !important; opacity: 1 !important;
+  flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem;
+  width: 100%; min-height: 64px; padding: 1rem 1.2rem !important;
+  border: 3px solid rgba(255, 255, 255, 0.85) !important; border-radius: 10px !important;
+  background: var(--bg) !important; color: #fff !important;
+  font: 700 1.05rem var(--display) !important; letter-spacing: 0.1em; text-transform: uppercase;
+  box-shadow: 0 5px 0 var(--edge), 0 14px 28px rgba(0, 0, 0, 0.55) !important;
+  cursor: pointer; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+#landing .home-modes .mode-btn.online   { --bg: #4f9d1f; --edge: #2c5f0f; }
+#landing .home-modes .mode-btn.computer { --bg: #2f6fd6; --edge: #1a4590; }
+#landing .home-modes .mode-btn small { font: 500 0.8rem var(--font) !important; text-transform: none; letter-spacing: 0.02em; opacity: 0.95; }
+#landingTopbar .top-mode { display: inline-flex !important; visibility: visible !important; opacity: 1 !important; color: #fff !important; }
+#landingTopbar #topOnline   { --bg: #4f9d1f; --edge: #2c5f0f; }
+#landingTopbar #topComputer { --bg: #2f6fd6; --edge: #1a4590; }
+#landingTopbar .top-mode.on { outline: 2px solid rgba(255, 255, 255, 0.85); outline-offset: 2px; }
+
+/* ===== Top bar: plain words, no colour, no box ===== */
+#landingTopbar button.setup-btn,
+#landingTopbar button.top-mode,
+#landingTopbar .play-menu button {
+  background: none !important; border: 0 !important; border-radius: 0 !important;
+  box-shadow: none !important; filter: none !important; transform: none !important;
+  outline: 0; text-decoration: none !important;
+  color: #f1e9d6 !important; text-shadow: 0 1px 8px #000, 0 0 16px #000;
+  padding: 0.5rem 0.75rem !important;
+}
+#landingTopbar button.setup-btn:hover,
+#landingTopbar button.top-mode:hover,
+#landingTopbar .play-menu button:hover,
+#landingTopbar button.setup-btn.open {
+  background: none !important; box-shadow: none !important; text-decoration: none !important; color: #fff !important;
+}
+#landingTopbar button.setup-btn:focus-visible { outline: 2px solid #ffd27a; outline-offset: 2px; }
+#landingTopbar .top-mode.on { outline: 0; }
+
+/* ===== Other buttons: no line under them ===== */
+#playPanel button,
+#playPanel button:hover,
+#playPanel button:active,
+#playPanel button.active,
+#playPanel button.on,
+#playPanel button.searching,
+.play-menu button,
+.play-menu button:hover {
+  text-decoration: none !important;
+  box-shadow: none !important;
+}
+
+</style>
+</head>
+<body class="theme-ash piece-outline">
+
+  <!-- Background image -->
+  <div class="atmosphere" aria-hidden="true">
+    <img id="warImage" class="war-video" src="./chess-pieces-bg.jpg" alt="">
+    <div class="video-overlay"></div>
+  </div>
+
+  <!-- ========== LANDING ========== -->
+  <section id="landing" class="landing">
+  <nav class="landing-topbar" id="landingTopbar">
+    <div class="site-logo" aria-label="TheChess">
+      <img class="logo-mark" src="icons/logo-mark.png" alt="">
+      <span class="logo-text">TheChess</span>
+    </div>
+    <div class="top-nav">
+      <button type="button" class="setup-btn top-mode" id="topOnline" data-pane="Online"><span>Online</span></button>
+      <button type="button" class="setup-btn top-mode" id="topComputer" data-pane="Offline"><span>Computer</span></button>
+      <div class="play-menu-wrap" style="display:none">
+        <button type="button" class="setup-btn" id="homePlayBtn" aria-haspopup="true" aria-expanded="false"><span>Play</span> <span class="dropdown-arrow">▾</span></button>
+        <div class="play-menu hidden" id="playMenu" role="menu">
+          <button type="button" role="menuitem" data-pane="Online">Online</button>
+          <button type="button" role="menuitem" data-pane="Offline">Computer</button>
+        </div>
+      </div>
+      <button type="button" class="setup-btn" id="homePuzzlesBtn" hidden style="display:none !important"><span>Puzzles</span></button>
+    </div>
+    <div class="setup-bar">
+      <button type="button" class="setup-btn" id="homeSettingsBtn"><span>Settings</span></button>
+      <button type="button" class="setup-btn" id="authBtn" title="Account"><span id="authBtnLabel">Log in</span></button>
+    </div>
+  </nav>
+    <div class="landing-inner home-wide">
+      <div class="home-intro">
+        <div class="brand large"><span>TheChess</span></div>
+        <p class="lede">Rated games online, or practice against the computer.</p>
+
+        <p class="home-footer">STANDARD RULES · LEGAL MOVES ONLY · NO TAKEBACKS</p>
+      </div>
+
+      <section id="playPanel" class="hidden" aria-label="Start a game">
+        
+
+        <!-- ONLINE -->
+        <div id="paneOnline">
+          <p class="pp-title">Play online</p>
+          <div id="catTabs">
+            <button type="button" data-cat="bullet">Bullet <small id="ctRating-bullet">1200</small></button>
+            <button type="button" data-cat="blitz" class="active">Blitz <small id="ctRating-blitz">1200</small></button>
+            <button type="button" data-cat="rapid">Rapid <small id="ctRating-rapid">1200</small></button>
+          </div>
+          <div id="tcChips"></div>
+          <button type="button" id="quickPlayBtn" class="pp-primary"><span id="quickPlayLabel">Find opponent</span></button>
+          <p id="quickPlayStatus" class="quick-play-status"></p>
+
+          <div class="pp-sub">
+            <h3>Game invites</h3>
+            <ul id="gameChallengesList" class="profile-list"><li class="profile-empty">None</li></ul>
+            <button type="button" id="profileFab" class="pp-ghost">Friends &amp; history</button>
+          </div>
+        </div>
+
+        <!-- COMPUTER / OFFLINE -->
+        <div id="paneOffline" class="hidden">
+          <p class="pp-title">Play the computer</p>
+          <div class="legacy-mode" aria-hidden="true">
+          <div class="option-group">
+          <label>Mode</label>
+          <div class="dropdown" id="modeDropdown">
+            <button type="button" class="dropdown-toggle" id="modeDropdownBtn">
+              <span class="dropdown-value">Computer</span>
+              <span class="dropdown-arrow">▾</span>
+            </button>
+            <ul class="dropdown-list hidden" id="modeDropdownList">
+              <li data-mode="bot" class="active">Computer</li>
+              <li data-mode="local">Pass &amp; play</li>
+              <li data-mode="puzzle" hidden style="display:none !important">Puzzles</li>
+            </ul>
+          </div>
+        </div>
+          </div>
+          <p class="pp-label">Mode</p>
+          <div class="pp-modes">
+            <button type="button" data-mode="bot" class="active">Computer</button>
+            <button type="button" data-mode="local">Pass &amp; play</button>
+            <button type="button" data-mode="puzzle" hidden style="display:none !important">Puzzles</button>
+          </div>
+
+          <div class="option-group" id="timeGroup">
+          <label>Time control</label>
+          <div class="segmented" id="timeChoices">
+            <button class="active" data-time="0">Off</button>
+            <button data-time="60">1m</button>
+            <button data-time="180">3m</button>
+            <button data-time="300">5m</button>
+            <button data-time="600">10m</button>
+            <button data-time="1800">30m</button>
+          </div>
+        </div>
+
+          <div class="option-group hidden" id="puzzleGroup">
+          <label>Puzzle</label>
+          <select id="puzzleSelect" class="lesson-select"></select>
+        </div>
+
+          <button type="button" class="pp-primary" id="startGame"><span>Start game</span></button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ========== GAME ========== -->
+  <section id="gameView" class="game-view hidden">
+    <div class="game-shell">
+
+      <!-- Center board -->
+      <main class="board-center">
+        <div class="player-bar top">
+          <div class="player-info">
+            <div class="avatar black"><svg viewBox="0 0 45 45"><rect x="13" y="36" width="19" height="4.5" rx="1"/><path d="M15.3 33 Q13.7 24.5 17.3 20.3 L27.7 20.3 Q31.3 24.5 29.7 33 Z"/><path d="M16 20.3 L14 15 Q22.5 12 31 15 L29 20.3 Z"/></svg></div>
+            <div><strong id="blackName">Black</strong><span id="blackSub">—</span></div>
+          </div>
+          <div class="clock" id="blackClock">—</div>
+          <div class="turn-dot" id="blackDot"></div>
+        </div>
+
+        <div class="board-frame">
+          <div class="frame-ornament top-left"></div>
+          <div class="frame-ornament top-right"></div>
+          <div class="frame-ornament bottom-left"></div>
+          <div class="frame-ornament bottom-right"></div>
+          <div id="board" class="board" role="grid" aria-label="Chess board"></div>
+        </div>
+
+        <div class="player-bar bottom">
+          <div class="player-info">
+            <div class="avatar white"><svg viewBox="0 0 45 45"><rect x="13" y="36" width="19" height="4.5" rx="1"/><path d="M15.3 33 Q13.7 24.5 17.3 20.3 L27.7 20.3 Q31.3 24.5 29.7 33 Z"/><path d="M16 20.3 L14 15 Q22.5 12 31 15 L29 20.3 Z"/></svg></div>
+            <div><strong id="whiteName">White</strong><span id="whiteSub">—</span></div>
+          </div>
+          <div class="clock" id="whiteClock">—</div>
+          <div class="turn-dot active" id="whiteDot"></div>
+        </div>
+      </main>
+
+      <!-- Right strip -->
+      <aside class="strip right-strip">
+        <div class="status-box">
+          <p class="eyebrow">Status</p>
+          <h2 id="statusText">White to move</h2>
+          <p id="statusHint">Choose a piece.</p>
+        </div>
+
+        <div id="puzzleCard" class="lesson-box hidden">
+          <p class="eyebrow">Puzzle</p>
+          <h3 id="puzzleName">Puzzle</h3>
+          <div class="progress"><i id="puzzleProgressBar"></i></div>
+          <p id="puzzleProgress">1 / 50</p>
+          <p id="puzzleHint" class="puzzle-hint"></p>
+          <button id="nextPuzzle" class="next-lesson hidden">Next puzzle →</button>
+        </div>
+
+        <div class="moves-box">
+          <div class="card-title">
+            <span>Moves</span>
+          </div>
+          <ol id="moveList" class="move-list"></ol>
+        </div>
+    <div class="game-controls">
+      <div class="strip-actions">
+        <button id="restartBtn" class="strip-btn">Restart</button>
+        <button id="flipBoard" class="strip-btn" title="Flip board">Flip ↻</button>
+        <button type="button" id="profileFabGame" class="strip-btn">Online</button>
+        <button id="menuBtn" class="strip-btn">Menu</button>
+        <button type="button" id="settingsBtn" class="strip-btn">Settings ▾</button>
+        <button id="drawButton" class="strip-btn">Draw</button>
+        <button id="resignButton" class="strip-btn">Resign</button>
+      </div>
+      <div class="settings-panel hidden" id="settingsPanel">
+        <div class="strip-block" id="inTimeBlock">
+          <p class="eyebrow">Clock</p>
+          <div class="mini-choices" id="inTime">
+            <button data-time="0" class="active">Off</button>
+            <button data-time="60">1</button>
+            <button data-time="180">3</button>
+            <button data-time="300">5</button>
+            <button data-time="600">10</button>
+            <button data-time="1800">30</button>
+          </div>
+        </div>
+        <div class="strip-block">
+          <p class="eyebrow">Board</p>
+          <div class="theme-grid compact" id="inThemes">
+            <button class="theme" data-theme="blood"><i style="--l:#d4c4a8;--d:#6b3a2a"></i></button>
+            <button class="theme active" data-theme="ash"><i style="--l:#c8c0b0;--d:#4a4540"></i></button>
+            <button class="theme" data-theme="iron"><i style="--l:#b8b0a0;--d:#3a3a48"></i></button>
+            <button class="theme" data-theme="bronze"><i style="--l:#e0d0a8;--d:#7a5a30"></i></button>
+            <button class="theme" data-theme="emerald"><i style="--l:#c8d0b0;--d:#3a4a30"></i></button>
+            <button class="theme" data-theme="navy"><i style="--l:#b0b8c8;--d:#2a3548"></i></button>
+            <button class="theme" data-theme="sand"><i style="--l:#e8d8b0;--d:#8a6a40"></i></button>
+            <button class="theme" data-theme="night"><i style="--l:#a8b0c0;--d:#1a2030"></i></button>
+            <button class="theme" data-theme="crimson"><i style="--l:#e0c0b0;--d:#6a2020"></i></button>
+            <button class="theme" data-theme="slate"><i style="--l:#c0c4c8;--d:#3a4048"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Modals -->
+  <div id="promotionModal" class="modal hidden">
+    <div class="modal-card">
+      <p class="eyebrow">Promotion</p>
+      <h2>Choose a piece</h2>
+      <div id="promotionChoices" class="promotion-choices"></div>
+    </div>
+  </div>
+  <div id="drawOffer" class="draw-offer hidden" role="alert">
+    <span id="drawOfferText">Your opponent offers a draw</span>
+    <button type="button" id="drawAccept">Accept</button>
+    <button type="button" id="drawDecline">Decline</button>
+  </div>
+
+  <div id="endModal" class="modal hidden">
+    <div class="modal-card end-card">
+      <p class="eyebrow">Game over</p>
+      <h2 id="endTitle">Checkmate</h2>
+      <p id="endText"></p>
+      <p id="endRating" class="end-rating"></p>
+      <button id="playAgain" class="start-button">Play again <span>→</span></button>
+      <button id="reviewBoard" class="text-btn">Analyze game</button>
+      <button id="menuFromEnd" class="text-btn">Main menu</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/firebase-service.js"></script>
+  <!-- ========== ONLINE ========== -->
+  <div id="profileModal" class="modal hidden">
+    <div class="modal-card sw-card online-sw">
+      <button type="button" id="closeProfile" class="sw-close" aria-label="Close">×</button>
+
+      <h2 class="ol-page-title">Friends &amp; history</h2>
+
+      <nav class="ol-tabs" id="olTabs" role="tablist">
+        <button type="button" data-tab="friends" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6M18 14.3c2.2.7 3.5 2.6 3.5 5.7"/></svg><span>Friends</span><i class="ol-badge hidden" id="reqBadge">0</i></button>
+        <button type="button" data-tab="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>History</span></button>
+        </nav>
+
+      <div class="ol-panels">
+        <!-- FRIENDS -->
+        <section class="ol-panel" id="olPanel-friends">
+          <p class="sw-title">Add a friend</p>
+          <div class="add-row">
+            <label class="field">
+              <span class="field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span>
+              <input type="text" id="friendCodeInput" placeholder="Friend's username or code" autocomplete="off" autocapitalize="off" spellcheck="false">
+            </label>
+            <button type="button" id="sendRequestBtn" class="start-button compact">Send</button>
+          </div>
+
+          <p class="sw-title">Requests</p>
+          <ul id="requestsList" class="profile-list"><li class="profile-empty">None</li></ul>
+
+          <p class="sw-title">Friends</p>
+          <ul id="friendsList" class="profile-list"><li class="profile-empty">No friends yet</li></ul>
+
+          <p class="sw-title">Your code</p>
+          <div class="code-row">
+            <span id="profileUid" class="profile-uid"></span>
+            <button type="button" id="copyCodeBtn" class="ol-btn sm">Copy</button>
+          </div>
+        </section>
+
+        <!-- HISTORY -->
+        <section class="ol-panel hidden" id="olPanel-history">
+          <p class="sw-title">Recent games</p>
+          <ul id="recentGamesList" class="profile-list"><li class="profile-empty">No games yet</li></ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SETTINGS ========== -->
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-card sw-card online-sw settings-sw">
+      <button type="button" id="closeSettings" class="sw-close" aria-label="Close">×</button>
+
+      <!-- page 1: simple menu -->
+      <div class="st-view" id="stMain">
+        <h2 class="ol-page-title">Settings</h2>
+        <button type="button" class="st-row" id="stOpenProfile"><span>Profile</span><i aria-hidden="true">›</i></button>
+        <button type="button" class="st-row" id="stOpenBoard"><span>Board style</span><i aria-hidden="true">›</i></button>
+                <button type="button" class="st-row" id="stOpenPieces"><span>Piece design</span><i aria-hidden="true">›</i></button>
+        <button type="button" class="st-row" id="stOpenGame"><span>Game</span><i aria-hidden="true">›</i></button>
+
+      </div>
+
+      <!-- page 2: profile -->
+      <div class="st-view hidden" id="stProfile">
+        <button type="button" class="st-back" data-st-back>‹ Back</button>
+        <h2 class="ol-page-title">Profile</h2>
+
+        <div id="settingsProfile">
+          <header class="ol-head">
+            <div class="ol-avatar" id="profileAvatar">?</div>
+            <div class="ol-id">
+              <input type="text" id="profileNameInput" class="ol-name" maxlength="24" placeholder="Username" readonly>
+              <span class="ol-role">Player</span>
+            </div>
+            <button type="button" id="logoutBtn" class="ol-btn ghost sm">Log out</button>
+            <button type="button" id="saveNameBtn" class="hidden" tabindex="-1" aria-hidden="true">Save</button>
+          </header>
+
+          <div class="ol-stats">
+            <div class="stat"><b id="profileWins">0</b><span>Wins</span></div>
+            <div class="stat"><b id="profileLosses">0</b><span>Losses</span></div>
+            <div class="stat"><b id="profileDraws">0</b><span>Draws</span></div>
+            <div class="stat accent"><b id="profileRate">—</b><span>Win rate</span></div>
+          </div>
+          <div class="ol-stats ol-ratings">
+            <div class="stat"><b id="rating-bullet">1200</b><span>Bullet</span></div>
+            <div class="stat"><b id="rating-blitz">1200</b><span>Blitz</span></div>
+            <div class="stat"><b id="rating-rapid">1200</b><span>Rapid</span></div>
+          </div>
+
+          <div class="settings-profile-edit">
+            <!-- kept for the profile script, hidden by settings.css (the avatar above already shows it) -->
+            <div class="mp-top">
+              <div class="ol-avatar mp-preview" id="mpPreview">?</div>
+              <div class="mp-who"><b id="mpName">—</b><span>Your public profile</span></div>
+            </div>
+
+            <p class="sw-title">Photo</p>
+            <div class="mp-photo-actions">
+              <input type="file" id="mpPhotoInput" accept="image/*" hidden>
+              <button type="button" id="mpPhotoBtn" class="ol-btn">Upload photo</button>
+              <button type="button" id="mpReset" class="ol-btn ghost">Remove</button>
+            </div>
+
+            <p class="sw-title">Bio <span class="mp-count" id="mpBioCount">0/100</span></p>
+            <label class="field mp-field"><textarea id="mpBio" maxlength="100" rows="2" placeholder="Tell other players about yourself"></textarea></label>
+
+            <p class="sw-title">Country</p>
+            <label class="field mp-field"><select id="mpCountry"></select></label>
+
+            <button type="button" id="mpSave" class="start-button">Save profile</button>
+            <p id="mpMsg" class="quick-play-status"></p>
+          </div>
+        </div>
+
+        <div id="settingsLoggedOut" class="settings-loggedout hidden">
+          <p class="sw-hint">Log in to see your profile, ratings and stats.</p>
+          <button type="button" id="settingsLoginBtn" class="start-button">Log in</button>
+        </div>
+      </div>
+
+      <!-- page: board style -->
+      <div class="st-view hidden" id="stBoard">
+        <button type="button" class="st-back" data-st-back>‹ Back</button>
+        <h2 class="ol-page-title">Board style</h2>
+        <p class="sw-hint">Choose the board colours.</p>
+        <div class="theme-grid" id="themeChoices">
+            <button class="theme" data-theme="blood" title="Rust"><i style="--l:#d4c4a8;--d:#6b3a2a"></i></button>
+            <button class="theme active" data-theme="ash" title="Classic"><i style="--l:#c8c0b0;--d:#4a4540"></i></button>
+            <button class="theme" data-theme="iron" title="Indigo"><i style="--l:#b8b0a0;--d:#3a3a48"></i></button>
+            <button class="theme" data-theme="bronze" title="Gold"><i style="--l:#e0d0a8;--d:#7a5a30"></i></button>
+            <button class="theme" data-theme="emerald" title="Green"><i style="--l:#c8d0b0;--d:#3a4a30"></i></button>
+            <button class="theme" data-theme="navy" title="Blue"><i style="--l:#b0b8c8;--d:#2a3548"></i></button>
+            <button class="theme" data-theme="sand" title="Sand"><i style="--l:#e8d8b0;--d:#8a6a40"></i></button>
+            <button class="theme" data-theme="night" title="Midnight"><i style="--l:#a8b0c0;--d:#1a2030"></i></button>
+            <button class="theme" data-theme="crimson" title="Crimson"><i style="--l:#e0c0b0;--d:#6a2020"></i></button>
+            <button class="theme" data-theme="slate" title="Slate"><i style="--l:#c0c4c8;--d:#3a4048"></i></button>
+          </div>
+      </div>
+
+      <!-- page: game options (switches only, the scripts come later) -->
+      <div class="st-view hidden" id="stGame">
+        <button type="button" class="st-back" data-st-back>‹ Back</button>
+        <h2 class="ol-page-title">Game</h2>
+
+        <label class="st-toggle" for="optPremove">
+          <span class="st-toggle-text"><b>Premove</b><small>Play your next move while it is your opponent’s turn.</small></span>
+          <input type="checkbox" id="optPremove" class="st-switch" data-setting="premove">
+        </label>
+
+        <label class="st-toggle" for="optLowTime">
+          <span class="st-toggle-text"><b>Low-time warning</b><small>Warn me when I have 15 seconds or less on the clock.</small></span>
+          <input type="checkbox" id="optLowTime" class="st-switch" data-setting="lowTimeWarning">
+        </label>
+      </div>
+
+      <!-- page 3: piece design -->
+      <div class="st-view hidden" id="stPieces">
+        <button type="button" class="st-back" data-st-back>‹ Back</button>
+        <h2 class="ol-page-title">Piece design</h2>
+        <p class="sw-hint">Choose how the pieces look.</p>
+        <div class="ps-grid" id="pieceChoices"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- player card (tap a friend) -->
+  <div id="playerCard" class="player-card hidden">
+    <div class="pc-box">
+      <div class="ol-avatar pc-avatar" id="pcAvatar">?</div>
+      <h3 id="pcName">Player</h3>
+      <p id="pcCountry" class="pc-country hidden"></p>
+      <p id="pcBio" class="pc-bio"></p>
+      <div class="ol-stats pc-stats">
+        <div class="stat"><b id="pcW">0</b><span>Wins</span></div>
+        <div class="stat"><b id="pcL">0</b><span>Losses</span></div>
+        <div class="stat"><b id="pcD">0</b><span>Draws</span></div>
+        <div class="stat accent"><b id="pcRate">—</b><span>Win rate</span></div>
+      </div>
+      <div class="pc-actions">
+        <button type="button" id="pcPlay" class="ol-btn primary">Challenge</button>
+        <button type="button" id="pcClose" class="ol-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== LOG IN / SIGN UP ========== -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-card sw-card auth-sw">
+      <button type="button" id="authClose" class="sw-close" aria-label="Close">×</button>
+
+      <div class="auth-hero">
+        <h2 id="authTitle">Welcome back</h2>
+        <p id="authSub" class="auth-sub">Log in to play online, add friends and track your record.</p>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" id="tabLogin" class="active">Log in</button>
+        <button type="button" id="tabSignup">Sign up</button>
+      </div>
+
+      <div class="auth-body">
+        <label class="field hidden" id="usernameField">
+          <span class="field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span>
+          <input type="text" id="authUsername" maxlength="16" placeholder="Username" autocomplete="username" autocapitalize="off" spellcheck="false">
+        </label>
+        <p id="authHint" class="sw-hint hidden" style="margin:-4px 2px 10px">3–16 characters · letters, numbers or underscore</p>
+
+        <label class="field">
+          <span class="field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>
+          <input type="email" id="authEmail" placeholder="Email address" autocomplete="email">
+        </label>
+
+        <label class="field">
+          <span class="field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span>
+          <input type="password" id="authPassword" placeholder="Password" autocomplete="current-password">
+          <button type="button" id="authToggle" class="field-eye" tabindex="-1">Show</button>
+        </label>
+
+        <p id="authError" class="auth-error"></p>
+
+        <button type="button" id="authSubmit" class="start-button"><span id="authSubmitLabel">Log in</span> <span>→</span></button>
+        <button type="button" id="authForgot" class="text-btn">Forgot password?</button>
+
+        <div class="auth-divider"><span>or</span></div>
+        <button type="button" id="authGuest" class="sw-ghost">Continue as guest</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/sound.js"></script>
+  <script src="js/constants.js"></script>
+  <script src="js/elo.js"></script>
+  <script src="js/helpers.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/moves.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/review-engine.js"></script>
+  <script src="js/analysis.js"></script>
+  <script src="js/online.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/captured.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/myprofile.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/pieces.js"></script>
+  <script>
+/* start page, settings page, login check, Elo in game */
+(function () {
+  const $id = (id) => document.getElementById(id);
+  const db = () => window.ChessDB;
+
+  /* ---- Play menu in the top bar: Online / Computer ---- */
+  const playBtn = $id('homePlayBtn'), playMenu = $id('playMenu'), panel = $id('playPanel');
+  const setMenu = (open) => {
+    playMenu.classList.toggle('hidden', !open);
+    playBtn.classList.toggle('open', open);
+    playBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  playBtn.addEventListener('click', (e) => { e.stopPropagation(); setMenu(playMenu.classList.contains('hidden')); });
+  playMenu.querySelectorAll('button').forEach((b) => {
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      panel.classList.remove('hidden');
+      $id('paneOnline').classList.toggle('hidden', b.dataset.pane !== 'Online');
+      $id('paneOffline').classList.toggle('hidden', b.dataset.pane !== 'Offline');
+      setMenu(false);
+    });
+  });
+  document.addEventListener('click', () => setMenu(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+  /* ---- Online / Computer buttons on the start page ---- */
+  document.querySelectorAll('.mode-btn, .top-mode').forEach((b) => {
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      panel.classList.remove('hidden');
+      $id('paneOnline').classList.toggle('hidden', b.dataset.pane !== 'Online');
+      $id('paneOffline').classList.toggle('hidden', b.dataset.pane !== 'Offline');
+      document.querySelectorAll('.mode-btn, .top-mode').forEach((x) => x.classList.toggle('on', x.dataset.pane === b.dataset.pane));
+      setMenu(false);
+    });
+  });
+
+  /* ---- Puzzles in the top bar: start puzzle mode directly ---- */
+  $id('homePuzzlesBtn').addEventListener('click', () => {
+    try { settings.mode = 'puzzle'; updateModeUI(); } catch (e) { console.error(e); }
+    document.querySelectorAll('#playPanel .pp-modes button').forEach((x) => x.classList.toggle('active', x.dataset.mode === 'puzzle'));
+    $id('startGame').click();
+  });
+
+  /* ---- Computer / Pass & play / Puzzles ---- */
+  document.querySelectorAll('#playPanel .pp-modes button').forEach((b) => {
+    b.addEventListener('click', () => {
+      try { settings.mode = b.dataset.mode; updateModeUI(); } catch (e) { console.error(e); }
+      document.querySelectorAll('#playPanel .pp-modes button').forEach((x) => x.classList.toggle('active', x === b));
+    });
+  });
+
+  /* ---- Online search needs an account ---- */
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest || !e.target.closest('#quickPlayBtn')) return;
+    if (db() && db().getCurrentUser()) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    if (window.showAuth) window.showAuth('login');
+  }, true);
+
+  /* ---- Settings page (delegated, so it always works) ---- */
+  const modal = $id('settingsModal');
+  /* simple 3-page settings: main menu / profile / piece design */
+  const stViews = ['stMain', 'stProfile', 'stBoard', 'stPieces', 'stGame'];
+  function showView(id) {
+    stViews.forEach((v) => $id(v).classList.toggle('hidden', v !== id));
+  }
+
+  async function openSettings() {
+    showView('stMain');
+    modal.classList.remove('hidden');
+    let user = null;
+    try { if (db()) { await db().authReady; user = db().getCurrentUser(); } } catch (e) {}
+    $id('settingsProfile').classList.toggle('hidden', !user);
+    $id('settingsLoggedOut').classList.toggle('hidden', !!user);
+    if (user && typeof refreshProfile === 'function') refreshProfile();
+  }
+  const closeSettings = () => modal.classList.add('hidden');
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest ? e.target : e.target.parentElement;
+    if (!t) return;
+    if (t.closest('#homeSettingsBtn')) { e.stopPropagation(); openSettings(); }
+    else if (t.closest('#closeSettings') || t === modal) closeSettings();
+    else if (t.closest('#settingsLoginBtn')) { closeSettings(); if (window.showAuth) window.showAuth('login'); }
+    else if (t.closest('#stOpenProfile')) showView('stProfile');
+    else if (t.closest('#stOpenBoard')) showView('stBoard');
+    else if (t.closest('#stOpenPieces')) showView('stPieces');
+    else if (t.closest('#stOpenGame')) showView('stGame');
+    else if (t.closest('[data-st-back]')) showView('stMain');
+  }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSettings(); });
+
+  /* ---- Elo next to the names in a game ---- */
+  ['white', 'black'].forEach((side) => {
+    const name = $id(side + 'Name');
+    if (!name || !name.parentElement) return;
+    const chip = document.createElement('span');
+    chip.className = 'elo-chip'; chip.id = side + 'Elo';
+    name.parentElement.appendChild(chip);
+  });
+  const catOf = (tc) => (!tc ? 'blitz' : tc.base < 180 ? 'bullet' : tc.base < 600 ? 'blitz' : 'rapid');
+  let me = null, meAt = 0;
+  async function updateGameElo() {
+    try {
+      const w = $id('whiteElo'), b = $id('blackElo');
+      if (!w || !b) return;
+      if (typeof settings === 'undefined' || settings.mode !== 'online' || !gameStarted || !window.ELO) { w.textContent = ''; b.textContent = ''; return; }
+      if (!me || Date.now() - meAt > 15000) { me = await db().getUserProfile(); meAt = Date.now(); }
+      const cat = catOf(typeof oClock !== 'undefined' ? oClock.tc : null);
+      const mine = onlineColor === 'w' ? w : b;
+      mine.textContent = cat[0].toUpperCase() + cat.slice(1) + ' ' + window.ELO.ratingOf(me, cat);
+    } catch (e) { /* game not running yet */ }
+  }
+  setInterval(updateGameElo, 1500);
+
+  /* ---- Smooth piece movement (works with any render code: it compares the board before/after) ---- */
+  (function smoothPieces() {
+    const board = $id('board');
+    if (!board || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let snap = null;
+    const read = () => Array.from(board.querySelectorAll('.square')).map((sq) => {
+      const p = sq.querySelector('.piece');
+      return {
+        sig: p ? (p.classList.contains('white-piece') ? 'w' : 'b') + p.innerHTML : '',
+        rect: sq.getBoundingClientRect(),
+        drag: !!(p && p.classList.contains('dragging-source')),
+        el: p,
+      };
+    });
+    function slide(el, from, to) {
+      if (!el || !from.width) return;
+      const dx = from.left - to.left, dy = from.top - to.top;
+      if (!dx && !dy) return;
+      const sq = el.closest('.square');
+      el.style.transition = 'none';
+      el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+      el.style.zIndex = '40';
+      if (sq) sq.style.zIndex = '40';
+      el.getBoundingClientRect(); // force reflow so the start position is applied
+      const ms = Math.round(Math.min(240, 100 + (Math.hypot(dx, dy) / to.width) * 28));
+      el.style.transition = 'transform ' + ms + 'ms cubic-bezier(.22,.8,.25,1)';
+      el.style.transform = '';
+      setTimeout(() => { el.style.transition = ''; el.style.zIndex = ''; if (sq) sq.style.zIndex = ''; }, ms + 40);
+    }
+    new MutationObserver(() => {
+      const now = read();
+      if (snap && snap.length === now.length) {
+        const froms = [], tos = [];
+        now.forEach((n, k) => {
+          const o = snap[k];
+          if (o.sig === n.sig) return;
+          if (o.sig) froms.push(o);
+          if (n.sig) tos.push(n);
+        });
+        // a normal move / capture / castling changes only a few squares; a new game or a flip changes many
+        if (tos.length && tos.length <= 2 && froms.length <= 3 && !froms.some((f) => f.drag)) {
+          tos.forEach((t) => {
+            const f = froms.find((x) => !x.used && x.sig === t.sig);
+            if (f) { f.used = true; slide(t.el, f.rect, t.rect); }
+          });
+        }
+      }
+      snap = now;
+    }).observe(board, { childList: true, subtree: true });
+    const refresh = () => { if (board.offsetWidth) snap = read(); };
+    setInterval(refresh, 700);
+    window.addEventListener('resize', refresh);
+  })();
+
+  /* ---- No clock readout when the game has no time (computer games) ---- */
+  ['whiteClock', 'blackClock'].forEach((id) => {
+    const c = $id(id);
+    if (!c) return;
+    const f = () => { c.style.display = c.textContent.trim() === '—' ? 'none' : ''; };
+    new MutationObserver(f).observe(c, { childList: true, characterData: true, subtree: true });
+    f();
+  });
+})();
+
+</script>
+
+<!-- FINAL OVERRIDES: loaded last so nothing can beat them -->
+<style id="finalOverrides">
+/* top bar = plain words */
+html body #landingTopbar button,
+html body #landingTopbar button:hover,
+html body #landingTopbar button:active,
+html body #landingTopbar button.open,
+html body #landingTopbar button.on,
+html body #landingTopbar .play-menu button {
+  background: none !important; background-color: transparent !important; background-image: none !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important; outline: 0 !important;
+  text-decoration: none !important; text-shadow: 0 1px 8px #000, 0 0 16px #000 !important;
+  color: #f1e9d6 !important; min-height: 0 !important; padding: 0.5rem 0.75rem !important;
+}
+html body #landingTopbar button:hover { color: #fff !important; }
+html body #landingTopbar button:focus-visible { outline: 2px solid #ffd27a !important; outline-offset: 2px; }
+
+/* game panel buttons = no line underneath */
+html body #playPanel button,
+html body #playPanel button:hover,
+html body #playPanel button:active,
+html body #playPanel button:focus,
+html body #playPanel button.active,
+html body #playPanel button.on,
+html body #playPanel button.searching,
+html body #playPanel #catTabs button,
+html body #playPanel #catTabs button.active,
+html body #playPanel #catTabs button:hover,
+html body #playPanel #tcChips button,
+html body #playPanel #tcChips button.active,
+html body #playPanel #tcChips button:hover,
+html body #playPanel #timeChoices button,
+html body #playPanel #timeChoices button.active,
+html body #playPanel .pp-modes button,
+html body #playPanel .pp-modes button.active,
+html body #playPanel .pp-primary,
+html body #playPanel .pp-primary:hover,
+html body #playPanel .pp-ghost,
+html body #playPanel .pp-ghost:hover {
+  text-decoration: none !important; text-decoration-line: none !important;
+  box-shadow: none !important; border-bottom: 0 !important;
+}
+html body #playPanel button:focus-visible { outline: 2px solid #ffd27a !important; outline-offset: 2px; }
+
+/* Online: Bullet / Blitz / Rapid and the time options = real buttons, one colour */
+html body #playPanel #paneOnline #catTabs,
+html body #playPanel #paneOnline #tcChips {
+  display: flex !important; flex-wrap: nowrap !important; gap: 0.6rem !important; margin: 0 0 1rem !important; width: 100%;
+}
+html body #playPanel #paneOnline #catTabs button,
+html body #playPanel #paneOnline #tcChips button {
+  display: inline-flex !important; flex-direction: row !important; align-items: center !important; justify-content: center !important;
+  gap: 0.5rem !important; flex: 1 1 0 !important; min-width: 0 !important;
+  padding: 0.75rem 0.4rem !important;
+  border: 2px solid rgba(255, 255, 255, 0.45) !important; border-radius: 9px !important;
+  background: transparent !important; color: #fff !important;
+  box-shadow: none !important;
+  font: 700 0.95rem var(--display) !important; letter-spacing: 0.06em !important;
+  text-decoration: none !important; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); cursor: pointer;
+  transition: transform 0.08s, filter 0.15s;
+}
+html body #playPanel #paneOnline #tcChips button { font: 700 1.05rem var(--mono) !important; letter-spacing: 0 !important; }
+html body #playPanel #paneOnline #catTabs button small { color: #fff !important; opacity: 0.9; font: 600 0.85rem var(--mono) !important; }
+html body #playPanel #paneOnline #catTabs button:hover,
+html body #playPanel #paneOnline #tcChips button:hover { background: rgba(255, 255, 255, 0.12) !important; filter: none; }
+html body #playPanel #paneOnline #catTabs button:active,
+html body #playPanel #paneOnline #tcChips button:active { transform: translateY(2px); }
+/* selected one gets a white frame */
+html body #playPanel #paneOnline #catTabs button.active,
+html body #playPanel #paneOnline #tcChips button.active { border-color: #fff !important; background: rgba(255, 255, 255, 0.18) !important; }
+
+/* Settings > profile: plain words, no squares */
+html body #settingsModal .ol-btn,
+html body #settingsModal .start-button,
+html body #settingsModal #logoutBtn,
+html body #settingsModal #mpPhotoBtn,
+html body #settingsModal #mpReset,
+html body #settingsModal #mpSave,
+html body #settingsModal #settingsLoginBtn {
+  background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  text-decoration: none !important; outline: 0; width: auto !important; min-height: 0 !important;
+  padding: 0.3rem 0 !important; margin-right: 1.2rem; display: inline-block !important;
+  color: #f1e9d6 !important; font: 700 0.9rem var(--display) !important; letter-spacing: 0.08em !important;
+  text-transform: uppercase; text-align: left; cursor: pointer; text-shadow: none !important;
+}
+html body #settingsModal .ol-btn:hover,
+html body #settingsModal .start-button:hover { background: none !important; color: #fff !important; }
+html body #settingsModal .ol-btn:focus-visible,
+html body #settingsModal .start-button:focus-visible { outline: 2px solid #ffd27a !important; outline-offset: 2px; }
+</style>
+<link rel="stylesheet" href="black.css">
+<script>
+/* In-game "Settings ▾" (right side) opens as a half page: title + Close button + dim backdrop.
+   The old inline-style script was removed: black.css now styles every button. */
+(function () {
+  const panel = document.getElementById('settingsPanel');
+  const btn = document.getElementById('settingsBtn');
+  if (!panel || !btn) return;
+
+  /* move it to <body> so "position: fixed" always means the whole screen */
+  document.body.appendChild(panel);
+
+  const head = document.createElement('div');
+  head.className = 'sp-head';
+  head.innerHTML = '<h2>Settings</h2><button type="button" class="sp-close">Close \u2715</button>';
+  panel.insertBefore(head, panel.firstChild);
+
+  const backdrop = document.createElement('div');
+  backdrop.id = 'spBackdrop';
+  document.body.insertBefore(backdrop, panel);
+
+  const isOpen = () => !panel.classList.contains('hidden');
+  /* closing = clicking the real Settings button again, so the game's own code stays in charge of the state */
+  const close = () => setTimeout(() => { if (isOpen()) btn.click(); }, 0);
+  const sync = () => backdrop.classList.toggle('on', isOpen());
+
+  head.querySelector('.sp-close').addEventListener('click', close);
+  backdrop.addEventListener('click', close);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) close(); });
+  new MutationObserver(sync).observe(panel, { attributes: true, attributeFilter: ['class'] });
+  sync();
+})();
+</script>
+</body>
+</html>

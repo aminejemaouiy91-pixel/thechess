@@ -1,0 +1,33 @@
+/* captured.css — captured pieces + material lead inside the player bars. */
+.player-bar .cap-row {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  margin-left: 0.5rem;
+  overflow: hidden;
+  min-height: 20px;           /* the bar never changes height when the first capture happens */
+}
+.player-bar .cap-row.hidden { display: none; }
+.cap-group { display: inline-flex; align-items: center; }
+.cap-group .cap-piece + .cap-piece { margin-left: -9px; }   /* same pieces overlap, like chess.com */
+.cap-piece {
+  width: 20px !important;
+  height: 20px !important;
+  flex: 0 0 20px;
+  transition: none !important;
+  filter: none !important;
+}
+.cap-piece svg { stroke-width: 1.6; }
+.cap-lead {
+  margin-left: 0.2rem;
+  font: 700 0.72rem var(--mono, monospace);
+  color: var(--ink-soft, #bbb);
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .cap-piece { width: 16px !important; height: 16px !important; flex-basis: 16px; }
+  .cap-group .cap-piece + .cap-piece { margin-left: -7px; }
+}

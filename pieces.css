@@ -1,0 +1,210 @@
+/* pieces.css — simple circle avatars in the player bars + selectable piece styles.
+   Load LAST (after myprofile.css). Every style is just a set of variables, so adding a
+   new one = one new `body.piece-NAME, .ps-btn[data-piece="NAME"] { ... }` block. */
+
+/* ============ 1. Player bars: plain circle (you + the engine) ============ */
+/* Custom (online-profile) avatars are left alone; the default ones lose the little piece icon. */
+.player-bar .avatar:not(.custom) {
+  width: 26px;
+  height: 26px;
+  font-size: 0;
+  border-width: 2px;
+}
+.player-bar .avatar:not(.custom) svg { display: none; }
+.player-bar .avatar.white:not(.custom) { background: #efe6d3; border-color: rgba(0, 0, 0, 0.35); }
+.player-bar .avatar.black:not(.custom) { background: #14100c; border-color: rgba(232, 220, 200, 0.35); }
+
+/* ============ 2. Piece styles ============ */
+/* variables: --pw-* white pieces, --pb-* black pieces */
+/* line-icon set (white = outlined, black = solid with light inner lines) */
+body.piece-outline, .ps-btn[data-piece="outline"] {
+  --pw-fill: #f6f7f6; --pw-stroke: #858b90; --pw-sw: 1.25; --pw-hole: #858b90;
+  --pb-fill: #3b4147; --pb-stroke: #aab1b7; --pb-sw: 0.8; --pb-hole: #e8eaec;
+}
+body.piece-classic, .ps-btn[data-piece="classic"] {
+  --pw-fill: #f5ecd8; --pw-stroke: #2a1e14; --pw-sw: 1.25;
+  --pb-fill: #1e1610; --pb-stroke: #e8d8c0; --pb-sw: 1.25;
+}
+body.piece-ivory, .ps-btn[data-piece="ivory"] {
+  --pw-fill: #fff7e0; --pw-stroke: #5b4426; --pw-sw: 1.3;
+  --pb-fill: #14100c; --pb-stroke: #c9a45a; --pb-sw: 1.3;
+}
+body.piece-flat, .ps-btn[data-piece="flat"] {
+  --pw-fill: #f3f0ea; --pw-stroke: rgba(0, 0, 0, 0.5); --pw-sw: 0.8;
+  --pb-fill: #2b2825; --pb-stroke: rgba(255, 255, 255, 0.4); --pb-sw: 0.8;
+  --p-filter: none;
+}
+body.piece-bold, .ps-btn[data-piece="bold"] {
+  --pw-fill: #ffffff; --pw-stroke: #000000; --pw-sw: 2;
+  --pb-fill: #0a0a0a; --pb-stroke: #e9e9e9; --pb-sw: 1.6;
+}
+/* follows the selected Battlefield colour */
+body.piece-battlefield, .ps-btn[data-piece="battlefield"] {
+  --pw-fill: color-mix(in srgb, var(--accent) 20%, #fff);
+  --pw-stroke: color-mix(in srgb, var(--accent) 35%, #140e08); --pw-sw: 1.3;
+  --pb-fill: color-mix(in srgb, var(--accent) 30%, #0c0907);
+  --pb-stroke: color-mix(in srgb, var(--accent) 80%, #fff); --pb-sw: 1.3;
+}
+body.piece-steel, .ps-btn[data-piece="steel"] {
+  --pw-fill: url(#swGradSteelW) #dfe6ee; --pw-stroke: #263140; --pw-sw: 1.2;
+  --pb-fill: url(#swGradSteelB) #2b3542; --pb-stroke: #a9bacd; --pb-sw: 1.2;
+}
+body.piece-gold, .ps-btn[data-piece="gold"] {
+  --pw-fill: url(#swGradGoldW) #e8c971; --pw-stroke: #4a3410; --pw-sw: 1.2;
+  --pb-fill: url(#swGradGoldB) #1a1a1d; --pb-stroke: #dcb65c; --pb-sw: 1.3;
+}
+body.piece-walnut, .ps-btn[data-piece="walnut"] {
+  --pw-fill: url(#swGradWalnutW) #e4c88f; --pw-stroke: #4a2d12; --pw-sw: 1.25;
+  --pb-fill: url(#swGradWalnutB) #4a2f18; --pb-stroke: #d9b98a; --pb-sw: 1.1;
+}
+
+/* one generic rule drives every style (same specificity as style.css's classic rule, loads later) */
+body[class*="piece-"] .piece.white-piece svg,
+.ps-w svg {
+  fill: var(--pw-fill);
+  stroke: var(--pw-stroke);
+  stroke-width: var(--pw-sw);
+  stroke-linejoin: round;
+  --hole: var(--pw-hole, var(--pw-stroke));
+}
+body[class*="piece-"] .piece.black-piece svg,
+.ps-b svg {
+  fill: var(--pb-fill);
+  stroke: var(--pb-stroke);
+  stroke-width: var(--pb-sw);
+  stroke-linejoin: round;
+  --hole: var(--pb-hole, var(--pb-stroke));
+}
+body[class*="piece-"] .piece {
+  filter: var(--p-filter, drop-shadow(0.5px 1.8px 2px rgba(0, 0, 0, 0.4)));
+}
+
+/* ============ 2b. Image styles (artwork lives in /pieces/<style>/) ============ */
+/* Each piece svg carries a pt-<type> class (see constants.js). For these styles the vector shapes are
+   hidden and the matching PNG is painted behind the svg instead. To add another set: drop 12 PNGs
+   (wk wq wr wb wn wp bk bq br bb bn bp) into pieces/NAME/, add NAME to STYLES in pieces.js and copy one block. */
+
+body.piece-cartoon .piece svg > *, .ps-btn[data-piece="cartoon"] .ps-pc svg > * { display: none; }
+body.piece-cartoon .piece svg, .ps-btn[data-piece="cartoon"] .ps-pc svg {
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: contain;
+}
+body.piece-cartoon .piece.white-piece svg.pt-k, .ps-btn[data-piece="cartoon"] .ps-w svg.pt-k { background-image: url("pieces/cartoon/wk.png"); }
+body.piece-cartoon .piece.white-piece svg.pt-q, .ps-btn[data-piece="cartoon"] .ps-w svg.pt-q { background-image: url("pieces/cartoon/wq.png"); }
+body.piece-cartoon .piece.white-piece svg.pt-r, .ps-btn[data-piece="cartoon"] .ps-w svg.pt-r { background-image: url("pieces/cartoon/wr.png"); }
+body.piece-cartoon .piece.white-piece svg.pt-b, .ps-btn[data-piece="cartoon"] .ps-w svg.pt-b { background-image: url("pieces/cartoon/wb.png"); }
+body.piece-cartoon .piece.white-piece svg.pt-n, .ps-btn[data-piece="cartoon"] .ps-w svg.pt-n { background-image: url("pieces/cartoon/wn.png"); }
+body.piece-cartoon .piece.white-piece svg.pt-p, .ps-btn[data-piece="cartoon"] .ps-w svg.pt-p { background-image: url("pieces/cartoon/wp.png"); }
+body.piece-cartoon .piece.black-piece svg.pt-k, .ps-btn[data-piece="cartoon"] .ps-b svg.pt-k { background-image: url("pieces/cartoon/bk.png"); }
+body.piece-cartoon .piece.black-piece svg.pt-q, .ps-btn[data-piece="cartoon"] .ps-b svg.pt-q { background-image: url("pieces/cartoon/bq.png"); }
+body.piece-cartoon .piece.black-piece svg.pt-r, .ps-btn[data-piece="cartoon"] .ps-b svg.pt-r { background-image: url("pieces/cartoon/br.png"); }
+body.piece-cartoon .piece.black-piece svg.pt-b, .ps-btn[data-piece="cartoon"] .ps-b svg.pt-b { background-image: url("pieces/cartoon/bb.png"); }
+body.piece-cartoon .piece.black-piece svg.pt-n, .ps-btn[data-piece="cartoon"] .ps-b svg.pt-n { background-image: url("pieces/cartoon/bn.png"); }
+body.piece-cartoon .piece.black-piece svg.pt-p, .ps-btn[data-piece="cartoon"] .ps-b svg.pt-p { background-image: url("pieces/cartoon/bp.png"); }
+
+body.piece-pixel .piece svg > *, .ps-btn[data-piece="pixel"] .ps-pc svg > * { display: none; }
+body.piece-pixel .piece svg, .ps-btn[data-piece="pixel"] .ps-pc svg {
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: contain;
+  image-rendering: pixelated;
+}
+body.piece-pixel .piece.white-piece svg.pt-k, .ps-btn[data-piece="pixel"] .ps-w svg.pt-k { background-image: url("pieces/pixel/wk.png"); }
+body.piece-pixel .piece.white-piece svg.pt-q, .ps-btn[data-piece="pixel"] .ps-w svg.pt-q { background-image: url("pieces/pixel/wq.png"); }
+body.piece-pixel .piece.white-piece svg.pt-r, .ps-btn[data-piece="pixel"] .ps-w svg.pt-r { background-image: url("pieces/pixel/wr.png"); }
+body.piece-pixel .piece.white-piece svg.pt-b, .ps-btn[data-piece="pixel"] .ps-w svg.pt-b { background-image: url("pieces/pixel/wb.png"); }
+body.piece-pixel .piece.white-piece svg.pt-n, .ps-btn[data-piece="pixel"] .ps-w svg.pt-n { background-image: url("pieces/pixel/wn.png"); }
+body.piece-pixel .piece.white-piece svg.pt-p, .ps-btn[data-piece="pixel"] .ps-w svg.pt-p { background-image: url("pieces/pixel/wp.png"); }
+body.piece-pixel .piece.black-piece svg.pt-k, .ps-btn[data-piece="pixel"] .ps-b svg.pt-k { background-image: url("pieces/pixel/bk.png"); }
+body.piece-pixel .piece.black-piece svg.pt-q, .ps-btn[data-piece="pixel"] .ps-b svg.pt-q { background-image: url("pieces/pixel/bq.png"); }
+body.piece-pixel .piece.black-piece svg.pt-r, .ps-btn[data-piece="pixel"] .ps-b svg.pt-r { background-image: url("pieces/pixel/br.png"); }
+body.piece-pixel .piece.black-piece svg.pt-b, .ps-btn[data-piece="pixel"] .ps-b svg.pt-b { background-image: url("pieces/pixel/bb.png"); }
+body.piece-pixel .piece.black-piece svg.pt-n, .ps-btn[data-piece="pixel"] .ps-b svg.pt-n { background-image: url("pieces/pixel/bn.png"); }
+body.piece-pixel .piece.black-piece svg.pt-p, .ps-btn[data-piece="pixel"] .ps-b svg.pt-p { background-image: url("pieces/pixel/bp.png"); }
+
+body.piece-mono .piece svg > *, .ps-btn[data-piece="mono"] .ps-pc svg > * { display: none; }
+body.piece-mono .piece svg, .ps-btn[data-piece="mono"] .ps-pc svg {
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: contain;
+}
+body.piece-mono .piece.white-piece svg.pt-k, .ps-btn[data-piece="mono"] .ps-w svg.pt-k { background-image: url("pieces/mono/wk.png"); }
+body.piece-mono .piece.white-piece svg.pt-q, .ps-btn[data-piece="mono"] .ps-w svg.pt-q { background-image: url("pieces/mono/wq.png"); }
+body.piece-mono .piece.white-piece svg.pt-r, .ps-btn[data-piece="mono"] .ps-w svg.pt-r { background-image: url("pieces/mono/wr.png"); }
+body.piece-mono .piece.white-piece svg.pt-b, .ps-btn[data-piece="mono"] .ps-w svg.pt-b { background-image: url("pieces/mono/wb.png"); }
+body.piece-mono .piece.white-piece svg.pt-n, .ps-btn[data-piece="mono"] .ps-w svg.pt-n { background-image: url("pieces/mono/wn.png"); }
+body.piece-mono .piece.white-piece svg.pt-p, .ps-btn[data-piece="mono"] .ps-w svg.pt-p { background-image: url("pieces/mono/wp.png"); }
+body.piece-mono .piece.black-piece svg.pt-k, .ps-btn[data-piece="mono"] .ps-b svg.pt-k { background-image: url("pieces/mono/bk.png"); }
+body.piece-mono .piece.black-piece svg.pt-q, .ps-btn[data-piece="mono"] .ps-b svg.pt-q { background-image: url("pieces/mono/bq.png"); }
+body.piece-mono .piece.black-piece svg.pt-r, .ps-btn[data-piece="mono"] .ps-b svg.pt-r { background-image: url("pieces/mono/br.png"); }
+body.piece-mono .piece.black-piece svg.pt-b, .ps-btn[data-piece="mono"] .ps-b svg.pt-b { background-image: url("pieces/mono/bb.png"); }
+body.piece-mono .piece.black-piece svg.pt-n, .ps-btn[data-piece="mono"] .ps-b svg.pt-n { background-image: url("pieces/mono/bn.png"); }
+body.piece-mono .piece.black-piece svg.pt-p, .ps-btn[data-piece="mono"] .ps-b svg.pt-p { background-image: url("pieces/mono/bp.png"); }
+
+/* per-style tweaks */
+body.piece-pixel { --p-filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.35)); }
+/* solid black Mono pieces need a thin light edge so they stay visible on dark squares */
+body.piece-mono .piece.black-piece { filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.85)) drop-shadow(0.5px 1.8px 2px rgba(0, 0, 0, 0.4)); }
+
+/* the Cartoon / Mono artwork is tall, so give their picker previews a little zoom */
+.ps-btn[data-piece="cartoon"] .ps-pc svg,
+.ps-btn[data-piece="mono"] .ps-pc svg { transform: scale(1.35); transform-origin: center bottom; }
+
+/* ============ 3. Picker in Settings ============ */
+.ps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.ps-grid.compact {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+.ps-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 3px 3px 4px;
+  border: 1.5px solid transparent;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: transform 0.16s, border-color 0.16s, background 0.16s, box-shadow 0.16s, color 0.16s;
+}
+.ps-btn:hover { transform: translateY(-2px); color: var(--ink); }
+.ps-btn.active {
+  color: #fff;
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent), 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+/* preview: black piece on a light square, white piece on a dark square */
+.ps-pv {
+  display: flex;
+  height: 34px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--light) 50%, var(--dark) 50%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+.ps-grid.compact .ps-pv { height: 28px; }
+.ps-pc { flex: 1; display: grid; place-items: center; min-width: 0; }
+.ps-pc svg { width: 30px; height: 30px; overflow: visible; }
+.ps-grid.compact .ps-pc svg { width: 24px; height: 24px; }
+.ps-name {
+  font: 600 0.5rem var(--display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-btn { transition: none; }
+  .ps-btn:hover { transform: none; }
+}

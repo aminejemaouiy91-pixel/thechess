@@ -1,0 +1,552 @@
+/* review.css v2 — game review, themed. Same class names as before, so js/analysis.js keeps working. */
+
+:root {
+  --rv-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* move-quality palette: hue AND glyph differ, so it is not colour-only */
+  --k-brilliant:#1fc7a8; --k-great:#5b9bd5; --k-best:#8cc152; --k-excellent:#9ccc65;
+  --k-good:#a9967a; --k-book:#a9967a; --k-inaccuracy:#f2c230; --k-mistake:#ee8a2b;
+  --k-blunder:#d8372f; --k-miss:#ff7b6b;
+}
+
+.game-view.reviewing .game-shell { grid-template-columns: 1fr 330px; }
+.game-view.reviewing #board { position: relative; }
+.game-view.reviewing .square { position: relative; }
+
+/* ───────── panel ───────── */
+.rv-panel {
+  --rv-bg: color-mix(in srgb, var(--tone, #14110e) 92%, #fff 3%);
+  --rv-card: color-mix(in srgb, #54504a 24%, var(--tone, #14110e));
+  --rv-card-2: color-mix(in srgb, #54504a 38%, var(--tone, #14110e));
+  --rv-line: color-mix(in srgb, var(--accent, #9e9480) 22%, transparent);
+  --rv-text: #f1ece0;
+  --rv-dim: color-mix(in srgb, var(--rv-text) 55%, transparent);
+  --rv-green: var(--accent, #8cc152);
+  --rv-on: color-mix(in srgb, var(--tone, #111) 85%, #000);
+  --rv-graph-bg: color-mix(in srgb, var(--tone, #111) 80%, #000);
+  --rv-graph-fill: color-mix(in srgb, #cfc8b8 90%, #fff);
+  --rv-graph-line: #fff;
+
+  display: flex; flex-direction: column; gap: 12px;
+  width: 100%; max-width: 330px; padding: 14px;
+  align-self: start; position: sticky; top: 12px;
+  max-height: calc(100vh - 24px); overflow-y: auto;
+  background:
+    radial-gradient(120% 45% at 50% -8%, color-mix(in srgb, var(--accent, #999) 20%, transparent), transparent 70%),
+    var(--rv-bg);
+  color: var(--rv-text);
+  border: 1px solid var(--rv-line);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.06);
+  font: 14px/1.45 var(--rv-font);
+  font-variant-numeric: tabular-nums;
+  scrollbar-width: thin;
+}
+.rv-panel .hidden { display: none; }
+.rv-panel button { font: inherit; color: inherit; cursor: pointer; transition: background .15s, border-color .15s, color .15s, transform .15s; }
+.rv-panel button:active { transform: scale(.97); }
+.rv-panel button:focus-visible { outline: 2px solid var(--rv-green); outline-offset: 2px; }
+
+.rv-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rv-title { display: flex; flex-direction: column; min-width: 0; }
+.rv-title b { font: 600 16px var(--rv-font); }
+.rv-sub { font-size: 12px; color: var(--rv-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rv-close {
+  width: 30px; height: 30px; display: grid; place-items: center; padding: 0;
+  background: rgba(255,255,255,.06); border: 0; border-radius: 50%; font-size: 16px; line-height: 1;
+}
+.rv-close:hover { background: rgba(255,255,255,.16); transform: rotate(90deg); }
+
+
+.rv-progress { display: flex; flex-direction: column; gap: 5px; }
+.rv-track { height: 6px; background: rgba(0,0,0,.4); border-radius: 3px; overflow: hidden; }
+.rv-track i { display: block; height: 100%; width: 0; border-radius: 3px; transition: width .2s;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--rv-green) 60%, #000), var(--rv-green)); }
+.rv-progress span { font-size: 12px; color: var(--rv-dim); }
+
+/* accuracy */
+.rv-acc { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rv-acc-card {
+  position: relative; min-width: 0; padding: 9px 12px 8px; border-radius: 10px; overflow: hidden;
+  background: linear-gradient(160deg, var(--rv-card-2), var(--rv-card));
+  border: 1px solid var(--rv-line);
+}
+.rv-acc-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: #f3efe6; }
+.rv-acc-card.black::before { background: #6a655d; }
+.rv-acc-name { display: block; font-size: 12px; color: var(--rv-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rv-acc-card b { display: block; font: 600 26px/1.15 var(--rv-font); }
+.rv-acc-card b small { font-size: 13px; margin-left: 1px; color: var(--rv-dim); }
+.rv-acc-label { font-size: 12px; color: var(--rv-dim); }
+
+/* evaluation bar */
+.rv-eval { display: flex; align-items: center; gap: 10px; }
+.rv-bar { flex: 1; height: 16px; border-radius: 8px; overflow: hidden; background: #2b2724; box-shadow: inset 0 2px 5px rgba(0,0,0,.6); position: relative; }
+.rv-bar::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(128,128,128,.7); }
+.rv-bar i { display: block; height: 100%; width: 50%; background: linear-gradient(180deg, #fff, #dcd7cb); transition: width .3s cubic-bezier(.2,.7,.2,1); }
+.rv-eval b { min-width: 50px; text-align: right; font: 600 14px var(--rv-font); }
+
+/* coach */
+.rv-coach {
+  padding: 12px 14px; border-radius: 12px;
+  background: linear-gradient(160deg, var(--rv-card-2), var(--rv-card));
+  border: 1px solid var(--rv-line);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+}
+.rv-coach-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; }
+.rv-mv { font: 600 16px var(--rv-font); }
+.rv-cls { font-weight: 600; }
+.rv-swing { margin-left: auto; color: var(--rv-dim); font-size: 12px; }
+.rv-text { margin: 9px 0 0; }
+.rv-dim { color: var(--rv-dim); }
+.rv-best {
+  margin-top: 10px; padding: 6px 12px; background: transparent;
+  border: 1px solid var(--rv-green); color: var(--rv-green); border-radius: 8px; font-weight: 600;
+}
+.rv-best:hover, .rv-best.on { background: var(--rv-green); color: var(--rv-on); }
+.rv-lines { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 9px; font-size: 12px; }
+.rv-lines span { background: rgba(0,0,0,.3); padding: 3px 9px; border-radius: 6px; }
+.rv-lines span.rv-dim { background: none; padding: 0; font-family: inherit; }
+.rv-lines em { font-style: normal; color: var(--rv-dim); margin-left: 4px; }
+
+/* navigation */
+.rv-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.rv-nav button { padding: 9px 0; background: var(--rv-card); border: 1px solid var(--rv-line); border-radius: 9px; font-size: 15px; }
+.rv-nav button:hover { background: var(--rv-card-2); border-color: var(--rv-green); }
+
+/* graph */
+.rv-graph { display: block; width: 100%; height: 72px; border-radius: 10px; cursor: pointer; touch-action: none; border: 1px solid var(--rv-line); }
+.rv-key { padding: 8px 12px; background: var(--rv-card); border: 1px solid var(--rv-line); border-radius: 9px; }
+.rv-key:hover { background: var(--rv-card-2); }
+
+/* per-class counts */
+.rv-counts ul { list-style: none; margin: 0; padding: 0; }
+.rv-counts li { display: grid; grid-template-columns: 24px 1fr 58px 58px; align-items: center; gap: 6px; padding: 4px 0; border-bottom: 1px solid color-mix(in srgb, var(--rv-line) 60%, transparent); }
+.rv-counts li:last-child { border-bottom: 0; }
+.rv-counts li b { text-align: right; font-weight: 600; }
+.rv-counts-head { color: var(--rv-dim); font-size: 12px; }
+.rv-counts-head b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+
+/* move list */
+.rv-moves { list-style: none; margin: 0; padding: 0; max-height: 230px; overflow-y: auto; position: relative; scrollbar-width: thin; }
+.rv-moves li { display: grid; grid-template-columns: 30px 1fr 1fr; align-items: center; }
+.rv-moves li:nth-child(odd) { background: rgba(255,255,255,.025); }
+.rv-no { color: var(--rv-dim); font: 12px var(--rv-font); padding-left: 6px; }
+.rv-mvcell { text-align: left; padding: 5px 8px; background: transparent; border: 0; border-radius: 6px; font-family: var(--rv-font); font-size: 14px; }
+.rv-mvcell:hover { background: var(--rv-card-2); }
+.rv-mvcell.cur { background: color-mix(in srgb, var(--rv-green) 28%, transparent); box-shadow: inset 0 0 0 1px var(--rv-green); font-weight: 700; }
+.rv-mvcell i { font-style: normal; font-weight: 800; font-size: 12px; margin-left: 5px; }
+
+/* ═════════ REVIEW ICONS ═════════
+   No circle: just the mark, drawn in the grade's colour with a thin dark outline so it
+   stays readable on light squares. Colour comes from review-skin.js (data-k / --kc). */
+.rv-chip, .rv-dot, .rv-badge {
+  position: relative; display: inline-grid; place-items: center; flex-shrink: 0;
+  width: auto; height: auto; min-width: 0; padding: 0;
+  background: none !important; border: 0; border-radius: 0; box-shadow: none !important;
+  color: var(--kc, #fff);
+  fill: currentColor;
+  font-family: var(--rv-font); font-weight: 800; line-height: 1; letter-spacing: 0;
+  text-shadow: none;
+  paint-order: stroke fill; -webkit-text-stroke: 2.5px rgba(10,8,6,.8);
+}
+.rv-chip { font-size: 24px; }
+.rv-dot  { font-size: 15px; width: 20px; -webkit-text-stroke-width: 2px; }
+
+/* board mark sits on the corner of the destination square, pops in */
+.rv-badge {
+  position: absolute; top: 0; right: 3%; z-index: 5;
+  max-width: none; max-height: none;
+  font-size: clamp(14px, 3.6vmin, 26px);
+  -webkit-text-stroke-width: 3.5px;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.55));
+  pointer-events: none;
+  animation: rvPop .28s cubic-bezier(.3,1.6,.5,1) both;
+}
+@keyframes rvPop { from { transform: scale(.2); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* grade colours */
+[data-k="brilliant"]  { --kc: var(--k-brilliant); }
+[data-k="great"]      { --kc: var(--k-great); }
+[data-k="best"]       { --kc: var(--k-best); }
+[data-k="excellent"]  { --kc: var(--k-excellent); }
+[data-k="good"]       { --kc: var(--k-good); }
+[data-k="book"]       { --kc: var(--k-book); }
+[data-k="inaccuracy"] { --kc: var(--k-inaccuracy); }
+[data-k="mistake"]    { --kc: var(--k-mistake); }
+[data-k="blunder"]    { --kc: var(--k-blunder); }
+[data-k="miss"]       { --kc: var(--k-miss); }
+/* the two "wow" grades get a soft glow */
+.rv-chip[data-k="brilliant"], .rv-badge[data-k="brilliant"] { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--k-brilliant) 80%, transparent)); }
+.rv-chip[data-k="great"], .rv-badge[data-k="great"] { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--k-great) 75%, transparent)); }
+/* text-colour hook for class names / move marks */
+.rv-cls[data-k], .rv-mvcell i[data-k] { background: none !important; color: var(--kc); -webkit-text-stroke: 0; }
+.rv-cls[data-k="brilliant"], .rv-mvcell i[data-k="brilliant"]   { color: var(--k-brilliant); }
+.rv-cls[data-k="great"], .rv-mvcell i[data-k="great"]           { color: var(--k-great); }
+.rv-cls[data-k="best"], .rv-mvcell i[data-k="best"]             { color: var(--k-best); }
+.rv-cls[data-k="excellent"], .rv-mvcell i[data-k="excellent"]   { color: var(--k-excellent); }
+.rv-cls[data-k="good"], .rv-mvcell i[data-k="good"]             { color: var(--k-good); }
+.rv-cls[data-k="inaccuracy"], .rv-mvcell i[data-k="inaccuracy"] { color: var(--k-inaccuracy); }
+.rv-cls[data-k="mistake"], .rv-mvcell i[data-k="mistake"]       { color: var(--k-mistake); }
+.rv-cls[data-k="blunder"], .rv-mvcell i[data-k="blunder"]       { color: var(--k-blunder); }
+
+.rv-arrows { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.5)); }
+
+/* ───────── end-of-game summary ───────── */
+.ea { font-family: var(--rv-font); display: flex; align-items: center; justify-content: center; gap: 22px; margin: 12px 0; }
+.ea-side { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 8px 16px; border-radius: 10px; background: rgba(255,255,255,.05); border: 1px solid var(--panel-border, rgba(255,255,255,.1)); }
+.ea-side span { font-size: 12px; opacity: .7; max-width: 110px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ea-side b { font: 600 24px var(--rv-font); }
+.ea-label { font-size: 12px; opacity: .6; }
+.ea-busy { flex-direction: column; gap: 6px; font-size: 12px; opacity: .8; }
+.ea-bar { width: 170px; height: 6px; background: rgba(128,128,128,.3); border-radius: 3px; overflow: hidden; }
+.ea-bar i { display: block; height: 100%; background: var(--accent, #81b64c); transition: width .2s; }
+
+@media (max-width: 860px) {
+  .game-view.reviewing .game-shell { grid-template-columns: 1fr; }
+  .rv-panel { position: static; max-width: none; max-height: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv-bar i, .rv-track i, .ea-bar i { transition: none; }
+  .rv-badge { animation: none; }
+}
+
+/* ───────── the move you clicked, shown on the board ───────── */
+.game-view.reviewing .square.rv-from::after,
+.game-view.reviewing .square.rv-to::after {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: color-mix(in srgb, var(--rv-hl, var(--accent)) 42%, transparent);
+}
+.game-view.reviewing .square.rv-to::after {
+  background: color-mix(in srgb, var(--rv-hl, var(--accent)) 62%, transparent);
+  box-shadow: inset 0 0 0 3px var(--rv-hl, var(--accent));
+}
+
+/* ───────── layout: the move list sits right under the arrows, always on screen ───────── */
+.rv-head     { order: 1; }
+.rv-progress { order: 3; }
+.rv-acc      { order: 4; }
+.rv-eval     { order: 5; }
+.rv-coach    { order: 6; }
+.rv-nav      { order: 7; }
+.rv-moves    { order: 8; }
+.rv-graph    { order: 9; }
+.rv-key      { order: 10; }
+.rv-counts   { order: 11; }
+.rv-panel > * { flex-shrink: 0; }
+.rv-moves { height: 172px; max-height: none; min-height: 0; flex-shrink: 0; border: 1px solid var(--rv-line); border-radius: 10px; padding: 2px; }
+.rv-acc-card { padding: 7px 12px 6px; }
+.rv-acc-card b { font-size: 22px; }
+.rv-panel { gap: 10px; }
+
+/* ═════════════════════════════════════════════════════════════
+   v3 — STABLE LAYOUT + BIGGER GRAPH
+   Nothing in the panel may change size when you click a move:
+   fixed panel height, reserved room for the coach card, fixed-width
+   numbers, and a stable scrollbar gutter.
+   ═════════════════════════════════════════════════════════════ */
+.game-view.reviewing .game-shell { grid-template-columns: 1fr 370px; }
+
+.rv-panel {
+  max-width: 370px;
+  height: calc(100vh - 24px);      /* fixed, no longer depends on content */
+  max-height: none;
+  gap: 12px;
+  padding: 16px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;        /* scrollbar never shifts the width */
+  overflow-anchor: none;           /* browser must not "re-anchor" the scroll */
+  overscroll-behavior: contain;
+}
+
+/* ── order: the big graph is now right under the evaluation ── */
+.rv-head     { order: 1; }
+.rv-progress { order: 2; }
+.rv-acc      { order: 3; }
+.rv-eval     { order: 4; }
+.rv-graph    { order: 5; }
+.rv-coach    { order: 6; }
+.rv-nav      { order: 7; }
+.rv-moves    { order: 8; }
+.rv-key      { order: 9; }
+.rv-counts   { order: 10; }
+
+/* ── evaluation bar: thicker, fixed number width ── */
+.rv-eval { height: 24px; }
+.rv-bar  { height: 20px; border-radius: 10px; }
+.rv-eval b { width: 58px; min-width: 58px; flex: 0 0 58px; font-size: 15px; white-space: nowrap; }
+
+/* ── BIG GRAPH ── */
+.rv-graph {
+  height: 150px;                   /* was 72px */
+  min-height: 150px;
+  flex: 0 0 150px;
+  border-radius: 12px;
+  background: var(--rv-graph-bg);
+  box-shadow: inset 0 2px 8px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.05);
+}
+
+/* ── coach card: always the same height, whatever the text ── */
+.rv-coach {
+  min-height: 176px;
+  height: 176px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.rv-coach-top { min-height: 28px; flex: 0 0 auto; }
+.rv-text {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 8px 0 0;
+  overflow-y: auto;                /* long explanations scroll inside the card */
+  scrollbar-width: thin;
+}
+.rv-best  { flex: 0 0 auto; align-self: flex-start; margin-top: 8px; }
+.rv-lines { flex: 0 0 auto; min-height: 26px; margin-top: 8px; }
+
+/* ── navigation buttons ── */
+.rv-nav button { padding: 10px 0; font-size: 16px; }
+
+/* ── move list: fixed height, scrolls on its own ── */
+.rv-moves {
+  height: 190px;
+  flex: 0 0 190px;
+  overscroll-behavior: contain;
+  scroll-behavior: auto;           /* no animated scroll that drags the panel */
+  scrollbar-gutter: stable;
+}
+
+/* ── accuracy cards ── */
+.rv-acc-card b { font-size: 24px; }
+
+@media (max-width: 860px) {
+  .game-view.reviewing .game-shell { grid-template-columns: 1fr; }
+  .rv-panel { height: auto; max-width: none; overflow: visible; }
+  .rv-graph { height: 130px; min-height: 130px; flex-basis: 130px; }
+}
+
+/* ═════════════════════════════════════════════════════════════
+   v4 — SIMPLE FLAT ICONS (no glow, no outline)
+   A plain solid colour disc with one clean white symbol.
+   The symbol is drawn by CSS from data-k (set by review-skin.js),
+   so analysis.js and review-skin.js do not need to change.
+   ═════════════════════════════════════════════════════════════ */
+:root {
+  --k-brilliant:#1baca6; --k-great:#5c8bb0; --k-best:#81b64c; --k-excellent:#96bc4b;
+  --k-good:#a88865; --k-book:#a88865; --k-inaccuracy:#f0b92b; --k-mistake:#e58f2a;
+  --k-blunder:#ca3431; --k-miss:#d9594c;
+}
+
+/* symbol per grade */
+[data-k="brilliant"]  { --g: "!!"; }
+[data-k="great"]      { --g: "!"; }
+[data-k="best"]       { --g: "★"; }
+[data-k="excellent"]  { --g: "✓"; }
+[data-k="good"]       { --g: "•"; }
+[data-k="book"]       { --g: "B"; }
+[data-k="inaccuracy"] { --g: "?!"; }
+[data-k="mistake"]    { --g: "?"; }
+[data-k="blunder"]    { --g: "??"; }
+[data-k="miss"]       { --g: "✕"; }
+
+/* the disc */
+.rv-panel .rv-chip, .rv-panel .rv-dot, .game-view .rv-badge {
+  --s: 18px;
+  width: var(--s); height: var(--s); min-width: var(--s);
+  display: inline-grid; place-items: center; flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--kc, #777) !important;
+  color: #fff;
+  font-size: 0 !important;               /* hides the old glyph */
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+  filter: none !important;               /* removes every glow */
+  box-shadow: none !important;
+}
+.rv-panel .rv-chip { --s: 26px; }
+.game-view .rv-badge {
+  --s: clamp(16px, 3.8vmin, 28px);
+  top: 2%; right: 2%;
+  box-shadow: 0 1px 2px rgba(0,0,0,.45) !important;   /* tiny dark edge, not a glow */
+}
+.rv-chip > *, .rv-dot > *, .rv-badge > * { display: none !important; }
+
+/* the symbol */
+.rv-chip[data-k]::before, .rv-dot[data-k]::before, .rv-badge[data-k]::before {
+  content: var(--g);
+  font: 800 calc(var(--s) * .52)/1 var(--rv-font);
+  letter-spacing: -.04em;
+  color: #fff;
+}
+.rv-chip[data-k="best"]::before, .rv-dot[data-k="best"]::before, .rv-badge[data-k="best"]::before { font-size: calc(var(--s) * .6); letter-spacing: 0; }
+.rv-chip[data-k="inaccuracy"]::before, .rv-dot[data-k="inaccuracy"]::before, .rv-badge[data-k="inaccuracy"]::before { color: #2b2100; }
+.rv-chip[data-k="good"]::before, .rv-dot[data-k="good"]::before, .rv-badge[data-k="good"]::before { font-size: calc(var(--s) * .8); }
+
+/* kill the old glow rules */
+.rv-chip[data-k="brilliant"], .rv-badge[data-k="brilliant"],
+.rv-chip[data-k="great"], .rv-badge[data-k="great"] { filter: none !important; }
+
+/* small marks in the move list: plain coloured text, no effects */
+.rv-mvcell i[data-k] { text-shadow: none; filter: none; }
+
+/* ═════════════════════════════════════════════════════════════
+   v5 — NO SQUARE COLOURS, SMALL PLAIN MARKS (no circle), NEW BOOK ICON
+   ═════════════════════════════════════════════════════════════ */
+
+/* 1. squares of the reviewed move are NOT coloured any more */
+.game-view.reviewing .square.rv-from::after,
+.game-view.reviewing .square.rv-to::after,
+.game-view.reviewing .square.last::after,
+.game-view.reviewing .square.selected::after {
+  background: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+
+/* 2. marks: just the symbol in the grade colour, no disc */
+.rv-panel .rv-chip, .rv-panel .rv-dot, .game-view .rv-badge {
+  --s: 14px;
+  width: auto; height: auto; min-width: 0;
+  background: none !important;
+  border-radius: 0;
+  box-shadow: none !important;
+}
+.rv-panel .rv-chip { --s: 17px; }
+.rv-panel .rv-dot  { --s: 12px; }
+.game-view .rv-badge {
+  --s: clamp(11px, 2.6vmin, 17px);
+  top: 3%; right: 4%;
+}
+.rv-chip[data-k]::before, .rv-dot[data-k]::before, .rv-badge[data-k]::before {
+  content: var(--g);
+  font: 800 var(--s)/1 var(--rv-font);
+  letter-spacing: -.03em;
+  color: var(--kc);
+  -webkit-text-stroke: 0;
+}
+/* thin dark edge only on the board so it reads on light squares */
+.rv-badge[data-k]::before {
+  -webkit-text-stroke: 2px rgba(10,8,6,.75);
+  paint-order: stroke fill;
+}
+.rv-chip[data-k="inaccuracy"]::before, .rv-dot[data-k="inaccuracy"]::before, .rv-badge[data-k="inaccuracy"]::before { color: var(--kc); }
+.rv-chip[data-k="best"]::before, .rv-dot[data-k="best"]::before, .rv-badge[data-k="best"]::before { font-size: var(--s); }
+.rv-chip[data-k="good"]::before, .rv-dot[data-k="good"]::before, .rv-badge[data-k="good"]::before { font-size: var(--s); }
+
+/* 3. new BOOK icon: a small open book (drawn as an SVG mask, takes the grade colour) */
+.rv-chip[data-k="book"]::before, .rv-dot[data-k="book"]::before, .rv-badge[data-k="book"]::before {
+  content: "";
+  display: block;
+  width: calc(var(--s) * 1.15);
+  height: calc(var(--s) * 0.9);
+  background: var(--kc);
+  -webkit-text-stroke: 0;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'><path d='M1 3c4-1.5 8-1.2 11 1v14c-3-2.2-7-2.5-11-1zM23 3c-4-1.5-8-1.2-11 1v14c3-2.2 7-2.5 11-1z'/></svg>") center / contain no-repeat;
+          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'><path d='M1 3c4-1.5 8-1.2 11 1v14c-3-2.2-7-2.5-11-1zM23 3c-4-1.5-8-1.2-11 1v14c3-2.2 7-2.5 11-1z'/></svg>") center / contain no-repeat;
+}
+.rv-badge[data-k="book"]::before { filter: drop-shadow(0 0 1px rgba(10,8,6,.9)) drop-shadow(0 0 1px rgba(10,8,6,.9)); }
+
+/* ═════════════════════════════════════════════════════════════
+   v6 — BIGGER ICONS IN A FLAT CIRCLE (squares stay uncoloured)
+   ═════════════════════════════════════════════════════════════ */
+.rv-panel .rv-chip, .rv-panel .rv-dot, .game-view .rv-badge {
+  width: var(--s); height: var(--s); min-width: var(--s);
+  border-radius: 50%;
+  background: var(--kc, #777) !important;
+  box-shadow: none !important;
+}
+.rv-panel .rv-chip { --s: 34px; }
+.rv-panel .rv-dot  { --s: 22px; }
+.game-view .rv-badge {
+  --s: clamp(22px, 5vmin, 38px);
+  top: -6%; right: -6%;                       /* sits on the corner of the square */
+  box-shadow: 0 1px 3px rgba(0,0,0,.5) !important;
+}
+.rv-chip[data-k]::before, .rv-dot[data-k]::before, .rv-badge[data-k]::before {
+  content: var(--g);
+  font: 800 calc(var(--s) * .52)/1 var(--rv-font);
+  letter-spacing: -.04em;
+  color: #fff;
+  -webkit-text-stroke: 0;
+  paint-order: normal;
+}
+.rv-chip[data-k="best"]::before, .rv-dot[data-k="best"]::before, .rv-badge[data-k="best"]::before { font-size: calc(var(--s) * .6); letter-spacing: 0; }
+.rv-chip[data-k="good"]::before, .rv-dot[data-k="good"]::before, .rv-badge[data-k="good"]::before { font-size: calc(var(--s) * .8); }
+.rv-chip[data-k="inaccuracy"]::before, .rv-dot[data-k="inaccuracy"]::before, .rv-badge[data-k="inaccuracy"]::before { color: #2b2100; }
+
+/* book: white open-book inside the circle */
+.rv-chip[data-k="book"]::before, .rv-dot[data-k="book"]::before, .rv-badge[data-k="book"]::before {
+  content: "";
+  display: block;
+  width: calc(var(--s) * .6);
+  height: calc(var(--s) * .48);
+  background: #fff;
+  filter: none;
+}
+.rv-badge[data-k="book"]::before { filter: none; }
+
+/* ═════════════════════════════════════════════════════════════
+   v7 — SMALLER CIRCLES, NO ANIMATION, NO GRAPH, NEW "GOOD" ICON
+   ═════════════════════════════════════════════════════════════ */
+
+/* graph removed */
+.rv-panel .rv-graph { display: none !important; }
+
+/* smaller circles */
+.rv-panel .rv-chip { --s: 24px; }
+.rv-panel .rv-dot  { --s: 16px; }
+.game-view .rv-badge { --s: clamp(16px, 3.4vmin, 26px); }
+
+/* nothing moves: no pop-in, no transitions, no rotate */
+.game-view .rv-badge,
+.rv-chip, .rv-dot { animation: none !important; transition: none !important; transform: none !important; }
+.rv-panel .rv-close:hover { transform: none; }
+.rv-panel button:active { transform: none; }
+
+/* new GOOD icon: a simple plus */
+[data-k="good"] { --g: "+"; }
+.rv-chip[data-k="good"]::before, .rv-dot[data-k="good"]::before, .rv-badge[data-k="good"]::before {
+  font-size: calc(var(--s) * .66);
+  letter-spacing: 0;
+}
+
+/* the freed space goes to the move list */
+.rv-moves { height: 260px; flex: 0 0 260px; }
+
+/* ═════════════════════════════════════════════════════════════
+   v8 — MOVE-TYPE COUNTS UP TOP, PLAIN ACCURACY (no boxes / colour bars)
+   ═════════════════════════════════════════════════════════════ */
+
+/* the White / Black accuracy: just text — no card, no border, no white/black stripe */
+.rv-acc { gap: 12px; }
+.rv-acc-card {
+  padding: 0 2px; background: none; border: 0; border-radius: 0; overflow: visible; box-shadow: none;
+}
+.rv-acc-card::before, .rv-acc-card.black::before { display: none; }
+
+/* number of each move type, right under the accuracy */
+.rv-head     { order: 1; }
+.rv-progress { order: 2; }
+.rv-acc      { order: 3; }
+.rv-counts   { order: 4; }
+.rv-eval     { order: 5; }
+.rv-graph    { order: 6; }
+.rv-coach    { order: 7; }
+.rv-nav      { order: 8; }
+.rv-moves    { order: 9; }
+.rv-key      { order: 10; }
+
+.rv-counts { padding: 4px 2px; border-top: 1px solid var(--rv-line); border-bottom: 1px solid var(--rv-line); }
+.rv-counts li { grid-template-columns: 22px 1fr 78px 78px; padding: 2px 0; font-size: 13px; }
+.rv-counts .rv-dot { --s: 16px; }
+.rv-counts li b { font-size: 14px; }
+.rv-counts li.rv-zero { opacity: .38; }
+.rv-counts li.rv-zero b { font-weight: 500; }
+.rv-counts-head { padding-bottom: 4px; }
+.rv-counts-head b { text-align: right; }
+
+/* the forced-move mark had no symbol of its own */
+[data-k="forced"] { --g: "→"; }
+
+/* the move list gives back some height to the counts */
+.rv-moves { height: 200px; flex: 0 0 200px; }

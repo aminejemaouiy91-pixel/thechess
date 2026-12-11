@@ -1,0 +1,30 @@
+/* draw.css — draw offer banner + small toast. Loaded after themes.css. */
+.draw-offer {
+  position: fixed; left: 50%; bottom: 1.4rem; transform: translateX(-50%);
+  z-index: 60; display: flex; align-items: center; gap: 1rem;
+  padding: 0.75rem 1.1rem;
+  border: 1px solid var(--panel-border, rgba(196,190,168,.25));
+  border-radius: 12px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tone, #14110e) 90%, #fff 4%), var(--tone, #14110e));
+  box-shadow: 0 20px 50px rgba(0,0,0,.6);
+  color: var(--ink, #eee);
+  max-width: calc(100vw - 1.6rem);
+}
+.draw-offer.hidden { display: none; }
+.draw-offer span { font-size: 0.85rem; }
+.draw-offer button {
+  padding: 0.35rem 0.5rem; border: 0; background: none; cursor: pointer;
+  font: 700 0.7rem var(--display, inherit); letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-soft, #bbb);
+}
+.draw-offer button:hover { color: #fff; text-decoration: underline; text-underline-offset: 5px; }
+.draw-offer #drawAccept { color: var(--accent); }
+
+.toast {
+  position: fixed; left: 50%; bottom: 1.4rem; transform: translateX(-50%);
+  z-index: 70; padding: 0.6rem 1rem; border-radius: 10px;
+  background: #1a1510; border: 1px solid rgba(196,190,168,.25);
+  color: var(--ink, #eee); font-size: 0.85rem;
+  opacity: 0; pointer-events: none;
+}
+.toast.show { opacity: 1; }

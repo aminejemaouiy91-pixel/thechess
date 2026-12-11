@@ -1,0 +1,464 @@
+/* black.css — fond noir partout, tous les boutons blancs, Settings en demi-page.
+   À charger EN DERNIER (juste après le bloc <style id="finalOverrides"> dans index.html).
+   Garde-le dans le même dossier que index.html.
+
+   Tout est dans une "cascade layer" avec !important : ça passe devant style.css, settings.css,
+   plain.css, finalOverrides… sans bataille de spécificité. Les cases de l'échiquier gardent
+   leurs couleurs (c'est le thème « Board style »), le reste devient noir.
+
+   Mots blancs au lieu de boîtes blanches ? Mets la classe "btn-text" sur <body> :
+       <body class="btn-text theme-ash piece-outline">                                   */
+
+@layer black-white {
+
+/* ============ 1. palette ============ */
+html body {
+  --bw-bg:        #000000;   /* page */
+  --bw-card:      #0a0a0a;   /* panneaux, cartes, barres */
+  --bw-card-2:    #161616;   /* éléments surélevés */
+  --bw-line:      rgba(255, 255, 255, 0.22);
+  --bw-btn:       #ffffff;   /* fond des boutons */
+  --bw-btn-hover: #e6e6e6;
+  --bw-btn-ink:   #000000;   /* texte des boutons */
+  --bw-btn-edge:  #8f8f8f;   /* fine arête sous chaque bouton */
+  --bw-half:      max(50vw, 380px);   /* largeur de la demi-page Settings */
+
+  --tone: var(--bw-bg) !important;
+  --bg: var(--bw-bg) !important;
+  --panel: var(--bw-card) !important;
+  --muted: #b5b5b5 !important;
+  --ink-soft: #dedede !important;
+  --panel-border: var(--bw-line) !important;
+  --shadow: 0 18px 44px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* ============ 2. fonds : damier aquarelle sur TOUTE la page (checker-bg.jpg) ============ */
+/* Garde checker-bg.jpg dans le même dossier que index.html.
+   Le motif (8 x 8 cases, avec les phrases) se répète sur toute la surface et défile avec la page.
+   --ck-sq : taille d'une case à l'écran. */
+html {
+  --ck-sq: clamp(90px, 10vw, 140px);
+  background: #fff url("checker-bg.jpg") 0 0 / calc(var(--ck-sq) * 8) calc(var(--ck-sq) * 8) repeat scroll !important;
+}
+html body { background: transparent !important; }
+html body::before { background: none !important; background-image: none !important; }
+html body .atmosphere {
+  background: transparent !important;
+  background-image: none !important;
+}
+html body .atmosphere .video-overlay { background: none !important; }
+html body .landing::before { background: none !important; }
+html body :is(.film-grain, .vignette, .scanlines, .smoke-1, .smoke-2, .smoke-3) {
+  background: none !important;
+  background-image: none !important;
+}
+
+html body .landing-topbar {
+  background: #000 !important;
+  border-bottom-color: var(--bw-line) !important;
+  backdrop-filter: none !important;
+}
+
+/* pages complètes : Online (amis) et Log in */
+html body :is(#profileModal, #authModal) {
+  background: #000 !important;
+  background-image: none !important;
+}
+html body :is(#profileModal, #authModal) .sw-card {
+  background: none !important;
+  background-image: none !important;
+}
+
+/* voile derrière les pop-ups */
+html body .modal { background: rgba(0, 0, 0, 0.82) !important; }
+html body .player-card { background: rgba(0, 0, 0, 0.82) !important; }
+
+/* cartes, panneaux, menus, barres */
+html body :is(.modal-card:not(.sw-card), .options-panel, .pc-box, .draw-offer, .toast, .dropdown-list,
+              .player-bar, .moves-box, .strip-block, .status-box, .lesson-box, .setup-card, .home-card) {
+  background: var(--bw-card) !important;
+  background-image: none !important;
+  border-color: var(--bw-line) !important;
+  backdrop-filter: none !important;
+}
+html body .board-frame {
+  background: #000 !important;
+  border-color: #2b2b2b !important;
+}
+
+/* champs, listes, bandeaux d'onglets */
+html body :is(.lesson-select, .profile-uid, .profile-name-input, .profile-list li, .choice, .field) {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+html body .field:focus-within { background: rgba(255, 255, 255, 0.14) !important; }
+html body :is(.ol-tabs, .auth-sw .auth-tabs, .online-sw .cat-tabs) {
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+html body .mp-field select option { background: #0a0a0a !important; color: #fff !important; }
+
+/* panneau d'analyse de partie */
+html body .rv-panel {
+  --rv-bg: var(--bw-card) !important;
+  --rv-card: var(--bw-card-2) !important;
+  --rv-card-2: #222 !important;
+  --rv-graph-bg: #000 !important;
+  background: var(--bw-card) !important;
+  background-image: none !important;
+}
+html body .rv-bar { background: #000 !important; }
+
+/* ============ 3. tous les boutons = blancs ============ */
+/* (les pastilles de couleur .theme et les aperçus de pièces .ps-btn sont des images, pas des boutons ;
+    les cases de l'échiquier ne sont pas touchées) */
+html body button:not(.theme):not(.ps-btn):not(#board button) {
+  background: var(--bw-btn) !important;
+  background-image: none !important;
+  color: var(--bw-btn-ink) !important;
+  border: 1px solid var(--bw-btn) !important;
+  border-radius: 8px !important;
+  padding: 0.6rem 1rem !important;
+  box-shadow: 0 2px 0 var(--bw-btn-edge), 0 6px 14px rgba(0, 0, 0, 0.5) !important;
+  text-shadow: none !important;
+  text-decoration: none !important;
+  filter: none !important;
+  outline-color: #fff;
+}
+html body button:not(.theme):not(.ps-btn):not(#board button) :is(small, span, b, em, i:not(.ol-badge)) {
+  color: inherit !important;
+}
+html body button:not(.theme):not(.ps-btn):not(#board button):hover:not(:disabled) {
+  background: var(--bw-btn-hover) !important;
+  color: var(--bw-btn-ink) !important;
+  text-decoration: none !important;
+}
+/* sélectionné / ouvert / en recherche : anneau noir à l'intérieur */
+html body button:not(.theme):not(.ps-btn):not(#board button):is(.active, .on, .open, [aria-pressed="true"]) {
+  background: var(--bw-btn) !important;
+  color: var(--bw-btn-ink) !important;
+  box-shadow: inset 0 0 0 2px var(--bw-btn-ink), 0 2px 0 var(--bw-btn-edge) !important;
+}
+html body button:not(.theme):not(.ps-btn).searching { background: #d9d9d9 !important; }
+html body button.danger:not(.theme):not(.ps-btn),
+html body #resignButton { color: #b3261e !important; }
+
+/* petits boutons */
+html body :is(button.field-eye, button.mini-play, button.mini-accept, button.mini-decline, button.text-btn.small, button.ol-btn.sm) {
+  padding: 0.3rem 0.7rem !important;
+  border-radius: 6px !important;
+}
+/* boutons ronds */
+html body :is(button.rv-close, button.profile-close, .card-title button) {
+  padding: 0 !important;
+  border-radius: 50% !important;
+}
+html body .ol-tabs button::after { display: none !important; }
+
+/* pastilles de couleur (Board style) : cadre blanc quand elles sont choisies */
+html body .theme.active {
+  border-color: #fff !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35), 0 6px 16px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* le bouton « ← Back » des pages complètes (Online, Log in) */
+html body :is(#profileModal, #authModal) .sw-close {
+  transform: none !important;
+}
+html body :is(#profileModal, #authModal) .sw-close::after {
+  color: var(--bw-btn-ink) !important;
+  text-decoration: none !important;
+}
+
+/* ============ 4. SETTINGS (page d'accueil) = DEMI-PAGE à droite ============ */
+html body #settingsModal {
+  background: rgba(0, 0, 0, 0.62) !important;
+  background-image: none !important;
+  overflow: hidden !important;
+}
+html body #settingsModal .sw-card {
+  position: fixed !important;
+  top: 0 !important; right: 0 !important; bottom: 0 !important; left: auto !important;
+  width: var(--bw-half) !important;
+  max-width: 100vw !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  display: block !important;
+  padding: 4.4rem 2.2rem 2.5rem !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  background: #000 !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-left: 1px solid var(--bw-line) !important;
+  border-radius: 0 !important;
+  box-shadow: -24px 0 60px rgba(0, 0, 0, 0.85) !important;
+  text-align: left !important;
+  animation: bw-slide-in 0.22s ease-out !important;
+}
+@keyframes bw-slide-in {
+  from { transform: translateX(48px); opacity: 0; }
+}
+/* plus de photo de planche */
+html body #settingsModal .sw-card::before { display: none !important; content: none !important; }
+
+/* bouton Close (en haut à droite de la demi-page) */
+html body #settingsModal .sw-close {
+  position: fixed !important;
+  top: 1rem !important; right: 1.4rem !important; left: auto !important;
+  width: auto !important; height: auto !important;
+  padding: 0.5rem 0.9rem !important;
+  font-size: 0 !important;
+  transform: none !important;
+  z-index: 3;
+}
+html body #settingsModal .sw-close::after {
+  content: "Close ✕" !important;
+  font: 700 0.72rem var(--display) !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: var(--bw-btn-ink) !important;
+  text-decoration: none !important;
+}
+
+/* textes alignés à gauche */
+html body #settingsModal :is(.st-view, .ol-page-title, .sw-hint, .sw-title, .mp-note) {
+  text-align: left !important;
+}
+html body #settingsModal .st-view {
+  width: 100% !important;
+  max-width: 640px !important;
+  margin: 0 !important;
+  justify-self: auto !important;
+}
+html body #settingsModal .ol-page-title {
+  margin: 0 0 1.4rem !important;
+  color: #fff !important;
+  font-size: 1.7rem !important;
+}
+html body #settingsModal .sw-title { color: #b5b5b5 !important; }
+html body #settingsModal .sw-hint { color: #b5b5b5 !important; }
+
+/* lignes du menu : barres blanches pleine largeur */
+html body #settingsModal .st-row {
+  display: flex !important;
+  width: 100% !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 0.8rem !important;
+  margin: 0 0 0.65rem !important;
+  padding: 1rem 1.2rem !important;
+  text-align: left !important;
+  color: var(--bw-btn-ink) !important;
+  font: 700 0.95rem var(--display) !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+}
+html body #settingsModal .st-row i {
+  display: inline !important;
+  font-style: normal !important;
+  font-size: 1.4rem !important;
+  line-height: 1 !important;
+}
+html body #settingsModal :is(#stOpenProfile, #stOpenBoard, #stOpenPieces, #stOpenGame),
+html body #settingsModal :is(#stOpenProfile, #stOpenBoard, #stOpenPieces, #stOpenGame):hover {
+  color: var(--bw-btn-ink) !important;
+  text-decoration: none !important;
+}
+/* « ‹ Back » dans les sous-pages */
+html body #settingsModal .st-back {
+  display: inline-block !important;
+  width: auto !important;
+  margin: 0 0 1.2rem 0 !important;
+  padding: 0.5rem 1rem !important;
+  text-align: left !important;
+  color: var(--bw-btn-ink) !important;
+  font: 700 0.72rem var(--display) !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+}
+/* boutons des sous-pages (Upload photo, Save profile, Log out…) */
+html body #settingsModal :is(.ol-btn, .start-button, #logoutBtn, #mpPhotoBtn, #mpReset, #mpSave, #settingsLoginBtn) {
+  display: inline-block !important;
+  width: auto !important;
+  min-height: 0 !important;
+  margin: 0.3rem 0.6rem 0.3rem 0 !important;
+  padding: 0.7rem 1.2rem !important;
+  text-align: center !important;
+  color: var(--bw-btn-ink) !important;
+  font: 700 0.8rem var(--display) !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+}
+html body #settingsModal :is(.ol-btn, .start-button, #logoutBtn, #mpPhotoBtn, #mpReset, #mpSave, #settingsLoginBtn):hover {
+  color: var(--bw-btn-ink) !important;
+  text-decoration: none !important;
+}
+
+/* statistiques du profil */
+html body #settingsModal .ol-stats,
+html body #settingsModal .ol-stats.ol-ratings {
+  justify-content: flex-start !important;
+}
+html body #settingsModal .stat { color: #fff; }
+html body #settingsModal .stat b { color: #fff !important; }
+
+/* interrupteurs (Game) */
+html body #settingsModal .st-toggle {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 1.2rem !important;
+  margin: 0 !important;
+  padding: 1rem 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--bw-line) !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+html body #settingsModal .st-toggle-text { align-items: flex-start !important; text-align: left !important; }
+html body #settingsModal .st-toggle-text b { color: #fff !important; }
+html body #settingsModal .st-toggle-text small { color: #b5b5b5 !important; }
+html body #settingsModal .st-switch {
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+html body #settingsModal .st-switch::after { background: #fff !important; }
+html body #settingsModal .st-switch:checked {
+  background: #fff !important;
+  border-color: #fff !important;
+}
+html body #settingsModal .st-switch:checked::after { background: #000 !important; }
+
+/* Board style : pastilles à gauche */
+html body #settingsModal .theme-grid {
+  justify-content: flex-start !important;
+  gap: 10px !important;
+}
+
+/* Piece design : grille à gauche, choisi = souligné blanc + cadre */
+html body #settingsModal #stPieces .ps-grid { justify-items: stretch !important; }
+html body #settingsModal #stPieces :is(.ps-btn, .ps-btn:hover, .ps-btn.active) {
+  align-items: stretch !important;
+  text-align: left !important;
+}
+html body #settingsModal #stPieces .ps-name { color: #cfcfcf !important; text-align: left !important; }
+html body #settingsModal #stPieces .ps-btn:hover .ps-name { color: #fff !important; }
+html body #settingsModal #stPieces .ps-btn.active .ps-name { color: #fff !important; }
+html body #settingsModal #stPieces .ps-btn.active .ps-pv {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+html body #settingsModal .field { text-align: left !important; }
+
+/* ============ 5. SETTINGS dans la partie (bouton « Settings ▾ » du côté) = DEMI-PAGE ============ */
+/* index.html déplace #settingsPanel dans <body> et y ajoute un titre + un bouton Close */
+html body #settingsPanel:not(.hidden) {
+  position: fixed !important;
+  top: 0 !important; right: 0 !important; bottom: 0 !important; left: auto !important;
+  width: var(--bw-half) !important;
+  max-width: 100vw !important;
+  height: 100% !important;
+  z-index: 55 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1.6rem !important;
+  margin: 0 !important;
+  padding: 1.2rem 2.2rem 2.5rem !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  background: #000 !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-left: 1px solid var(--bw-line) !important;
+  border-radius: 0 !important;
+  box-shadow: -24px 0 60px rgba(0, 0, 0, 0.85) !important;
+  animation: bw-slide-in 0.22s ease-out !important;
+}
+html body #settingsPanel .sp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--bw-line);
+}
+html body #settingsPanel .sp-head h2 {
+  margin: 0;
+  color: #fff;
+  font: 700 1.7rem var(--display);
+  letter-spacing: 0.04em;
+}
+html body #settingsPanel .sp-close {
+  padding: 0.5rem 0.9rem !important;
+  font: 700 0.72rem var(--display) !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+}
+html body #settingsPanel .strip-block {
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+}
+html body #settingsPanel .strip-block .eyebrow {
+  margin-bottom: 0.7rem !important;
+  color: #b5b5b5 !important;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.16em !important;
+}
+html body #settingsPanel .mini-choices { gap: 0.5rem !important; }
+html body #settingsPanel .mini-choices button { flex: 0 0 auto !important; min-width: 3.2rem !important; }
+html body #settingsPanel .theme-grid {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+html body #settingsPanel .theme i { height: 38px !important; }
+
+/* voile derrière la demi-page (créé par index.html) */
+#spBackdrop { display: none; position: fixed; inset: 0; z-index: 54; background: rgba(0, 0, 0, 0.62); }
+#spBackdrop.on { display: block; }
+
+/* boutons du côté de la partie : pile de boutons pleine largeur */
+html body .game-controls .strip-actions .strip-btn {
+  width: 100% !important;
+  text-align: center !important;
+}
+
+/* ============ 6. petits écrans : la demi-page prend tout l'écran ============ */
+@media (max-width: 760px) {
+  html body { --bw-half: 100vw; }
+  html body #settingsModal .sw-card { padding: 4.4rem 1.2rem 2.5rem !important; }
+  html body #settingsPanel:not(.hidden) { padding: 1.2rem 1.2rem 2.5rem !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body #settingsModal .sw-card,
+  html body #settingsPanel:not(.hidden) { animation: none !important; }
+}
+
+/* ============ 7. option : MOTS blancs au lieu de boîtes blanches (<body class="btn-text">) ============ */
+html body.btn-text button:not(.theme):not(.ps-btn):not(#board button):not(.st-row):not(.sw-close) {
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  padding: 0.35rem 0.6rem !important;
+}
+html body.btn-text button:not(.theme):not(.ps-btn):not(#board button):not(.st-row):not(.sw-close):hover:not(:disabled) {
+  background: none !important;
+  color: #fff !important;
+  text-decoration: underline !important;
+  text-underline-offset: 6px !important;
+}
+html body.btn-text button:not(.theme):not(.ps-btn):not(#board button):not(.st-row):not(.sw-close):is(.active, .on, .open, [aria-pressed="true"]) {
+  background: none !important;
+  box-shadow: none !important;
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 7px !important;
+}
+
+}

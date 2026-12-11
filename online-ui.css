@@ -1,0 +1,482 @@
+/* online-ui.css — redesign of the Online window (tabs, buttons, lists, avatars).
+   Load it LAST (after pieces.css). Everything follows var(--accent), so Battlefield themes recolour it. */
+
+.online-sw {
+  --ol-line: rgba(196, 190, 168, 0.16);
+  --ol-fill: rgba(255, 255, 255, 0.04);
+  --ol-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ============ Buttons ============ */
+.ol-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid rgba(196, 190, 168, 0.3);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025));
+  color: var(--ink, #eee);
+  font: 700 0.66rem var(--display, inherit);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: transform 0.16s var(--ol-ease), border-color 0.16s, background 0.16s, color 0.16s, box-shadow 0.16s;
+}
+.ol-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: #fff;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 30%, transparent), color-mix(in srgb, var(--accent) 12%, transparent));
+  transform: translateY(-1px);
+}
+.ol-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+.ol-btn.primary {
+  border-color: var(--btn-edge, var(--accent));
+  background: linear-gradient(180deg, var(--btn-hi, var(--accent)), var(--accent) 55%, var(--btn-lo, var(--accent)));
+  color: #16120d;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 14px rgba(0, 0, 0, 0.4);
+}
+.ol-btn.primary:hover:not(:disabled) {
+  color: #16120d;
+  filter: brightness(1.08);
+  background: linear-gradient(180deg, var(--btn-hi, var(--accent)), var(--accent) 55%, var(--btn-lo, var(--accent)));
+}
+.ol-btn.ghost {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink-soft, #bbb);
+}
+.ol-btn.ghost:hover:not(:disabled) {
+  border-color: rgba(196, 190, 168, 0.3);
+  background: rgba(255, 255, 255, 0.07);
+}
+.ol-btn.sm {
+  min-height: 2rem;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.6rem;
+  border-radius: 8px;
+}
+
+/* ============ Header ============ */
+.modal-card.online-sw .ol-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-right: 2.4rem;
+}
+.modal-card.online-sw .ol-id {
+  flex: 1;
+  min-width: 0;
+}
+.online-sw .ol-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 50%;
+  font: 700 1.4rem var(--display, inherit);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.5), 0 0 0 4px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.online-sw .mp-preview {
+  width: 5.2rem;
+  height: 5.2rem;
+  font-size: 2rem;
+}
+.online-sw .ol-role {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.74rem;
+  color: var(--muted, #998);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ============ Stats ============ */
+.online-sw .ol-stats,
+.pc-box .ol-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+}
+.online-sw .ol-stats.ol-ratings {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 0.45rem;
+}
+.online-sw .stat,
+.pc-box .stat {
+  padding: 0.6rem 0.3rem 0.5rem;
+  border: 1px solid var(--ol-line);
+  border-radius: 12px;
+  background: var(--ol-fill);
+  text-align: center;
+}
+.online-sw .stat b,
+.pc-box .stat b {
+  display: block;
+  font: 700 1.1rem var(--mono, monospace);
+  color: #f4e8d4;
+}
+.online-sw .stat span,
+.pc-box .stat span {
+  display: block;
+  margin-top: 0.15rem;
+  font: 600 0.54rem var(--display, inherit);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted, #998);
+}
+.online-sw .stat.accent,
+.pc-box .stat.accent {
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+/* ============ Main tabs ============ */
+.modal-card.online-sw .ol-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 4px;
+  margin: 1rem 0 0.9rem;
+  border: 1px solid var(--ol-line);
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.3);
+}
+.modal-card.online-sw .ol-tabs button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.28rem;
+  min-height: 0;
+  padding: 0.6rem 0.2rem 0.5rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-soft, #bbb);
+  font: 700 0.58rem var(--display, inherit);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background 0.16s, color 0.16s, box-shadow 0.16s;
+}
+.modal-card.online-sw .ol-tabs button svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+.modal-card.online-sw .ol-tabs button:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+  transform: none;
+}
+.modal-card.online-sw .ol-tabs button.active {
+  color: #fff;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 38%, transparent), color-mix(in srgb, var(--accent) 16%, transparent));
+  box-shadow: inset 0 -2px 0 var(--accent), 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+.online-sw .ol-badge {
+  position: absolute;
+  top: 3px;
+  right: calc(50% - 1.7rem);
+  display: grid;
+  place-items: center;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 0.3rem;
+  border-radius: 99px;
+  background: #e0575f;
+  color: #fff;
+  font: 700 0.6rem var(--mono, monospace);
+  font-style: normal;
+}
+.online-sw .ol-badge.hidden {
+  display: none;
+}
+.online-sw .ol-panel:not(.hidden) {
+  animation: olIn 0.2s var(--ol-ease);
+}
+@keyframes olIn {
+  from { opacity: 0; transform: translateY(4px); }
+}
+
+/* ============ Play tab ============ */
+.online-sw .cat-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  margin: 0.5rem 0 0.7rem;
+  border: 1px solid var(--ol-line);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.25);
+}
+.online-sw .cat-tabs button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.5rem 0.3rem;
+  border-radius: 9px;
+  text-decoration: none !important;
+  transition: background 0.16s, color 0.16s;
+}
+.online-sw .cat-tabs button:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.online-sw .cat-tabs button.active {
+  background: linear-gradient(180deg, var(--btn-hi, var(--accent)), var(--accent));
+  color: #16120d;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+.online-sw .cat-tabs button.active small {
+  opacity: 0.75;
+}
+.online-sw .tc-chips {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0.2rem 0 0.9rem;
+}
+.online-sw .tc-chips button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.4rem;
+  border-radius: 12px;
+}
+.online-sw #quickPlayBtn {
+  min-height: 3.4rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+}
+.online-sw #quickPlayBtn.searching {
+  background: repeating-linear-gradient(135deg, var(--accent) 0 14px, var(--btn-lo, var(--accent)) 14px 28px);
+  background-size: 56px 100%;
+  animation: olStripes 1s linear infinite;
+}
+@keyframes olStripes {
+  to { background-position: 56px 0; }
+}
+.online-sw .quick-play-status {
+  text-align: center;
+}
+.online-sw .sw-hint {
+  text-align: center;
+}
+
+/* ============ Lists (friends, requests, invites, history) ============ */
+.online-sw .profile-list {
+  list-style: none;
+  margin: 0.4rem 0 1.1rem;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+.online-sw .profile-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  min-height: 3rem;
+  padding: 0.5rem 0.65rem 0.5rem 0.75rem;
+  border: 1px solid var(--ol-line);
+  border-radius: 12px;
+  background: var(--ol-fill);
+}
+.online-sw .profile-list li.profile-empty {
+  justify-content: center;
+  min-height: 2.6rem;
+  border-style: dashed;
+  background: transparent;
+  color: var(--muted, #998);
+  font-size: 0.82rem;
+}
+.online-sw .friend-name-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  font-weight: 600;
+}
+.online-sw .friend-name-row > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.online-sw .mini-btn-group {
+  display: flex;
+  gap: 0.4rem;
+  flex: none;
+}
+.mini-avatar {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  background-color: color-mix(in srgb, var(--accent) 28%, #1b1510);
+  color: #fff;
+  font: 700 0.9rem var(--display, inherit);
+  font-style: normal;
+}
+.online-sw .hist-main {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  font-size: 0.82rem;
+  color: var(--ink-soft, #bbb);
+}
+.online-sw .res {
+  padding: 0.18rem 0.55rem;
+  border-radius: 99px;
+  font: 700 0.58rem var(--display, inherit);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.online-sw .res-won { background: rgba(111, 194, 131, 0.18); color: #8fdca1; }
+.online-sw .res-lost { background: rgba(224, 87, 95, 0.16); color: #f0a0a6; }
+.online-sw .res-draw { background: rgba(255, 255, 255, 0.09); color: var(--ink-soft, #bbb); }
+.online-sw .hist-time {
+  flex: none;
+  font: 0.7rem var(--mono, monospace);
+  color: var(--muted, #998);
+}
+
+/* add a friend + your code */
+.online-sw .add-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+  margin: 0.4rem 0 1.1rem;
+}
+.online-sw .add-row .field {
+  flex: 1;
+  min-width: 0;
+}
+.modal-card.online-sw .start-button.compact {
+  flex: none;
+  width: auto;
+  margin-top: 0;
+  min-height: 0;
+  padding: 0 1.3rem;
+}
+.online-sw .code-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.4rem 0 0.2rem;
+  padding: 0.45rem 0.55rem 0.45rem 0.85rem;
+  border: 1px dashed rgba(196, 190, 168, 0.28);
+  border-radius: 12px;
+}
+.online-sw .profile-uid {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 0.74rem var(--mono, monospace);
+  color: var(--ink-soft, #bbb);
+}
+
+/* ============ Profile tab ============ */
+.online-sw .mp-top {
+  gap: 1.1rem;
+}
+.online-sw .mp-photo-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.9rem 0 0.2rem;
+}
+.online-sw .mp-photo-actions .ol-btn:first-of-type {
+  flex: 1;
+}
+.online-sw #olPanel-profile .start-button {
+  margin-top: 1.1rem;
+}
+.online-sw .mp-note {
+  margin: 0.35rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--muted, #998);
+}
+
+/* ============ Player card ============ */
+.pc-actions .ol-btn {
+  flex: 1;
+}
+.pc-box .pc-avatar {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font: 700 2.1rem var(--display, inherit);
+  width: 5.4rem;
+  height: 5.4rem;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.5), 0 0 0 4px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .online-sw .ol-panel:not(.hidden),
+  .online-sw #quickPlayBtn.searching {
+    animation: none;
+  }
+}
+
+/* ============ Settings > profile: words only, no squares ============ */
+#settingsModal .ol-stats,
+#settingsModal .ol-stats.ol-ratings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.8rem;
+  margin-top: 0.8rem;
+}
+#settingsModal .stat,
+#settingsModal .stat.accent {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.2rem 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  text-align: left;
+}
+#settingsModal .stat b { display: inline; font-size: 1.05rem; }
+#settingsModal .stat span { display: inline; margin: 0; }
+#settingsModal .ol-btn,
+#settingsModal .start-button {
+  display: inline-block;
+  width: auto;
+  min-height: 0;
+  padding: 0.3rem 0;
+  margin-right: 1.2rem;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  text-decoration: none !important;
+  color: #f1e9d6;
+  font: 700 0.9rem var(--display, inherit);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+}
+#settingsModal .ol-btn:hover,
+#settingsModal .start-button:hover { background: none !important; color: #fff; transform: none; }

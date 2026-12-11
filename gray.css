@@ -1,0 +1,189 @@
+/* gray-white.css — gray backgrounds everywhere, every button white.
+   Load it LAST (after the inline <style id="finalOverrides"> block in index.html).
+   Keep it in the same folder as index.html (the Settings photo uses side-board.png).
+
+   Everything sits in a cascade layer with !important, so it beats the older
+   "html body … !important" rules in plain.css / settings.css / finalOverrides
+   without any specificity fights. It never touches display, so hidden things stay hidden.
+
+   Tweak the grays or the button colour in section 1.
+   Want white WORDS instead of white boxes? Put class "btn-text" on <body>:
+       <body class="btn-text theme-ash piece-outline">                                     */
+
+@layer gray-white {
+
+/* ============ 1. palette ============ */
+html body {
+  --gw-bg:       #4a4c50;   /* page */
+  --gw-card:     #55585d;   /* panels, cards, menus, bars */
+  --gw-card-2:   #62656b;   /* raised bits inside a panel */
+  --gw-line:     rgba(255, 255, 255, 0.2);
+  --gw-btn:      #ffffff;   /* button fill */
+  --gw-btn-hover:#e9eaec;
+  --gw-btn-ink:  #1f2124;   /* button text */
+  --gw-btn-edge: #b4b7bc;   /* thin lower edge under each button */
+
+  /* drive the existing theme variables from the gray */
+  --tone: var(--gw-bg) !important;
+  --bg: var(--gw-bg) !important;
+  --muted: #c6c8cc !important;
+  --ink-soft: #e4e5e8 !important;
+  --panel-border: var(--gw-line) !important;
+  --shadow: 0 18px 44px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* ============ 2. backgrounds: black -> gray ============ */
+html body { background: var(--gw-bg) !important; }
+html body::before {
+  background: linear-gradient(165deg, #55575b 0%, #4a4c50 45%, #424448 100%) !important;
+}
+html body .atmosphere {
+  background: var(--gw-bg) !important;
+  background-image: none !important;
+}
+html body .atmosphere .video-overlay {
+  background: radial-gradient(70% 50% at 50% 0%, rgba(255, 255, 255, 0.08), transparent 65%) !important;
+}
+html body .landing::before { background: none !important; }           /* coloured glow on the start page */
+
+html body .landing-topbar {
+  background: rgba(58, 60, 64, 0.92) !important;
+  border-bottom-color: var(--gw-line) !important;
+}
+
+/* full-page Online / Settings / Log in */
+html body :is(#profileModal, #settingsModal, #authModal) {
+  background:
+    radial-gradient(90% 50% at 50% -10%, rgba(255, 255, 255, 0.07), transparent 70%),
+    var(--gw-bg) !important;
+}
+html body :is(#profileModal, #settingsModal, #authModal) .sw-card {
+  background: none !important;
+  background-image: none !important;
+}
+/* Settings photo fades into gray instead of black */
+html body #settingsModal .sw-card::before {
+  background:
+    linear-gradient(90deg, rgba(74, 76, 80, 0), #4a4c50),
+    url("side-board.png") center / cover no-repeat !important;
+}
+
+/* dim overlays behind pop-ups */
+html body .modal { background: rgba(60, 62, 66, 0.82) !important; }
+html body .player-card { background: rgba(60, 62, 66, 0.8) !important; }
+
+/* cards, panels, menus, bars */
+html body :is(.modal-card, .settings-panel, .options-panel, .pc-box, .draw-offer, .toast, .dropdown-list, .player-bar) {
+  background: var(--gw-card) !important;
+  background-image: none !important;
+  border-color: var(--gw-line) !important;
+}
+html body .board-frame {
+  border-color: #6e7177 !important;
+  background: var(--gw-bg) !important;
+}
+
+/* inputs, lists, tab strips: translucent black -> translucent white */
+html body :is(.lesson-select, .profile-uid, .profile-name-input, .profile-list li, .choice, .field) {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+html body .field:focus-within { background: rgba(255, 255, 255, 0.15) !important; }
+html body :is(.ol-tabs, .auth-sw .auth-tabs, .online-sw .cat-tabs) {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+html body .mp-field select option { background: var(--gw-card) !important; color: #fff !important; }
+
+/* game review panel */
+html body .rv-panel {
+  --rv-bg: var(--gw-card) !important;
+  --rv-card: var(--gw-card-2) !important;
+  --rv-card-2: #6d7076 !important;
+  --rv-graph-bg: #484a4e !important;
+  background:
+    radial-gradient(120% 45% at 50% -8%, rgba(255, 255, 255, 0.07), transparent 70%),
+    var(--gw-card) !important;
+}
+html body .rv-bar { background: #3f4145 !important; }
+
+/* ============ 3. every button = white ============ */
+/* (colour swatches .theme and piece previews .ps-btn are pictures, not buttons, so they stay as they are) */
+html body button:not(.theme):not(.ps-btn) {
+  background: var(--gw-btn) !important;
+  background-image: none !important;
+  color: var(--gw-btn-ink) !important;
+  border: 1px solid var(--gw-btn) !important;
+  border-radius: 8px !important;
+  padding: 0.6rem 1rem !important;
+  box-shadow: 0 2px 0 var(--gw-btn-edge), 0 6px 14px rgba(0, 0, 0, 0.22) !important;
+  text-shadow: none !important;
+  text-decoration: none !important;
+  filter: none !important;
+  outline-color: #fff;
+}
+/* labels inside a button follow the button's text colour (rating numbers, arrows, icons) */
+html body button:not(.theme):not(.ps-btn) :is(small, span, b, em, i:not(.ol-badge)) {
+  color: inherit !important;
+}
+html body button:not(.theme):not(.ps-btn):hover:not(:disabled) {
+  background: var(--gw-btn-hover) !important;
+  color: var(--gw-btn-ink) !important;
+  text-decoration: none !important;
+}
+/* selected / open / searching */
+html body button:not(.theme):not(.ps-btn):is(.active, .on, .open, [aria-pressed="true"]) {
+  background: var(--gw-btn) !important;
+  color: var(--gw-btn-ink) !important;
+  box-shadow: inset 0 0 0 2px var(--gw-btn-ink), 0 2px 0 var(--gw-btn-edge) !important;
+}
+html body button:not(.theme):not(.ps-btn).searching { background: #dfe1e4 !important; }
+html body button.danger:not(.theme):not(.ps-btn),
+html body #resignButton { color: #b3261e !important; }
+
+/* smaller buttons keep a smaller size */
+html body :is(button.field-eye, button.mini-play, button.mini-accept, button.mini-decline, button.text-btn.small, button.ol-btn.sm) {
+  padding: 0.3rem 0.7rem !important;
+  border-radius: 6px !important;
+}
+/* round icon buttons stay round */
+html body :is(button.rv-close, button.profile-close, .card-title button) {
+  padding: 0 !important;
+  border-radius: 50% !important;
+}
+/* "← Back" on the full pages: the label is drawn by ::after */
+html body :is(#profileModal, #settingsModal, #authModal) .sw-close::after {
+  color: var(--gw-btn-ink) !important;
+  text-decoration: none !important;
+}
+/* Settings rows: full-width white bars, label centred */
+html body #settingsModal .st-row {
+  justify-content: center !important;
+  text-align: center !important;
+}
+/* tab icons: the old underline bar is replaced by the selected ring */
+html body .ol-tabs button::after { display: none !important; }
+
+/* ============ 4. optional: white WORDS instead of white boxes (<body class="btn-text">) ============ */
+html body.btn-text button:not(.theme):not(.ps-btn) {
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  padding: 0.35rem 0.6rem !important;
+}
+html body.btn-text button:not(.theme):not(.ps-btn):hover:not(:disabled) {
+  background: none !important;
+  color: #fff !important;
+  text-decoration: underline !important;
+  text-underline-offset: 6px !important;
+}
+html body.btn-text button:not(.theme):not(.ps-btn):is(.active, .on, .open, [aria-pressed="true"]) {
+  background: none !important;
+  box-shadow: none !important;
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 7px !important;
+}
+html body.btn-text :is(#profileModal, #settingsModal, #authModal) .sw-close::after { color: #fff !important; }
+
+}

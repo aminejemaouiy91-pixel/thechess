@@ -1,0 +1,49 @@
+/* checker-bg.css — checkerboard picture as the page background + readable text panels.
+   Load LAST. Keep checker-bg.png next to index.html. */
+
+/* ---------- background ---------- */
+html {
+  background-color: #fff !important;
+  background-image: url("checker-bg.png") !important;
+  /* the image is an 8x8 board of identical squares; repeated, every square stays the same size.
+     960px = 120px per square. Change 960px to make all squares bigger or smaller. */
+  background-size: 960px 960px !important;
+  background-position: center top !important;
+  background-repeat: repeat !important;
+  background-attachment: fixed !important;
+}
+html body { background: transparent !important; background-image: none !important; }
+
+/* old dark layers that sat on top of the background */
+html body::before,
+html body .atmosphere,
+html body .atmosphere .video-overlay,
+html body .smoke,
+html body .landing::before {
+  background: none !important;
+  background-image: none !important;
+  display: none !important;
+}
+
+/* ---------- start-page heading ---------- */
+html body .home-intro h1,
+html body .landing-inner h1 { display: none !important; }
+
+/* ---------- readable panels on the start page ---------- */
+html body .home-intro,
+html body #playPanel {
+  box-sizing: border-box;
+  padding: 1.6rem 1.7rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 14px !important;
+  background: rgba(14, 12, 10, 0.88) !important;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45) !important;
+}
+html body .home-intro {
+  justify-self: start;
+  max-width: 30rem;
+}
+html body .home-intro .brand,
+html body .home-intro .lede,
+html body .home-intro .home-footer { color: #f1e9d6 !important; opacity: 1 !important; }
+html body .home-intro .home-footer { color: #bdb4a2 !important; }

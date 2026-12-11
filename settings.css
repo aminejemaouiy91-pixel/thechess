@@ -1,0 +1,263 @@
+/* settings.css — word buttons on the right, piece styles in Settings,
+   wooden board photo on the other side.
+   Save side-board.png next to index.html. Load this file LAST. */
+
+/* ---------- photo on the left, words on the right ---------- */
+html body #settingsModal {
+  background: #100e0c !important;
+  background-image: none !important;
+}
+html body #settingsModal .sw-card {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100% !important;
+  margin: 0 !important;
+  padding: 4.5rem 6vw 3rem !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 460px) !important;
+  gap: 3rem !important;
+  align-items: start !important;
+  justify-items: end !important;
+  background: none !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+html body #settingsModal .sw-card::before {
+  content: "";
+  display: block;
+  justify-self: stretch;
+  align-self: stretch;
+  min-height: min(78vh, 720px);
+  border-radius: 18px;
+  background:
+    linear-gradient(90deg, rgba(16, 14, 12, 0) 70%, #100e0c),
+    url("side-board.png") center / cover no-repeat;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+html body #settingsModal .st-view {
+  width: 100% !important;
+  margin: 0 !important;
+  text-align: right;
+  justify-self: end;
+}
+html body #settingsModal .ol-page-title,
+html body #settingsModal .sw-hint,
+html body #settingsModal .sw-title {
+  text-align: right;
+  color: #f8f0e0;
+}
+html body #settingsModal .sw-close {
+  left: auto !important;
+  right: 1.2rem !important;
+}
+
+/* ---------- every settings control is just a word ---------- */
+html body #settingsModal .st-row,
+html body #settingsModal .st-back,
+html body #settingsModal .ol-btn,
+html body #settingsModal .start-button,
+html body #settingsModal #logoutBtn,
+html body #settingsModal #mpPhotoBtn,
+html body #settingsModal #mpReset,
+html body #settingsModal #mpSave,
+html body #settingsModal #settingsLoginBtn {
+  display: inline-block !important;
+  width: auto !important;
+  min-height: 0 !important;
+  margin: 0 0 0.15rem auto !important;
+  padding: 0.42rem 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+  text-shadow: none !important;
+  text-decoration: none !important;
+  text-align: right !important;
+  color: #f1e9d6 !important;
+  font: 700 1.05rem var(--display) !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+}
+html body #settingsModal .st-row {
+  display: flex !important;
+  width: 100% !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  gap: 0.55rem !important;
+}
+html body #settingsModal .st-row i { display: none !important; }
+html body #settingsModal .st-row:hover,
+html body #settingsModal .st-back:hover,
+html body #settingsModal .ol-btn:hover,
+html body #settingsModal .start-button:hover,
+html body #settingsModal #logoutBtn:hover,
+html body #settingsModal #mpPhotoBtn:hover,
+html body #settingsModal #mpReset:hover,
+html body #settingsModal #mpSave:hover,
+html body #settingsModal #settingsLoginBtn:hover {
+  background: none !important;
+  color: #fff !important;
+  text-decoration: underline !important;
+  text-underline-offset: 7px !important;
+  text-decoration-thickness: 2px !important;
+  transform: none !important;
+  filter: none !important;
+}
+html body #settingsModal #stOpenProfile { color: #8eb6f2 !important; }
+html body #settingsModal #stOpenBoard   { color: #9ccc5a !important; }
+html body #settingsModal #stOpenPieces  { color: #e0b43c !important; }
+html body #settingsModal #stOpenGame    { color: #f0a04b !important; }
+html body #settingsModal #stOpenProfile:hover { color: #c5dbff !important; text-decoration-color: #8eb6f2 !important; }
+html body #settingsModal #stOpenBoard:hover   { color: #c6ee8e !important; text-decoration-color: #9ccc5a !important; }
+html body #settingsModal #stOpenPieces:hover  { color: #ffe08a !important; text-decoration-color: #e0b43c !important; }
+html body #settingsModal #stOpenGame:hover    { color: #ffc48a !important; text-decoration-color: #f0a04b !important; }
+
+html body #settingsModal #mpSave,
+html body #settingsModal #settingsLoginBtn,
+html body #settingsModal .start-button {
+  color: var(--accent, #e0b43c) !important;
+  font-size: 1.05rem !important;
+}
+
+/* ---------- piece styles on the right ---------- */
+html body #settingsModal #stPieces .ps-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 14px 10px !important;
+  margin-top: 1.1rem !important;
+  justify-items: end !important;
+}
+html body #settingsModal #stPieces .ps-btn,
+html body #settingsModal #stPieces .ps-btn:hover,
+html body #settingsModal #stPieces .ps-btn.active {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  text-align: right !important;
+  letter-spacing: 0.08em !important;
+  font-size: 0.62rem !important;
+}
+html body #settingsModal #stPieces .ps-pv {
+  width: 100%;
+  height: 58px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+html body #settingsModal #stPieces .ps-pc svg { width: 42px; height: 42px; }
+html body #settingsModal #stPieces .ps-name {
+  margin-top: 4px;
+  color: #cfc6b0 !important;
+  font: 700 0.62rem var(--display) !important;
+  letter-spacing: 0.12em !important;
+}
+html body #settingsModal #stPieces .ps-btn:hover .ps-name { color: #fff !important; }
+html body #settingsModal #stPieces .ps-btn.active .ps-name {
+  color: #e0b43c !important;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+html body #settingsModal .ol-stats {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-end !important;
+  gap: 0.35rem 1.4rem !important;
+}
+html body #settingsModal .stat,
+html body #settingsModal .stat.accent {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 0.4rem !important;
+  padding: 0.15rem 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+html body #settingsModal .st-toggle {
+  display: flex !important;
+  flex-direction: row-reverse !important;
+  justify-content: flex-start !important;
+  gap: 1rem !important;
+  margin: 0 0 0.8rem !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+html body #settingsModal .st-toggle-text { align-items: flex-end; text-align: right; }
+html body #settingsModal .st-toggle-text b {
+  font: 700 0.95rem var(--display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f1e9d6;
+}
+html body #settingsModal .st-toggle-text small {
+  display: block;
+  margin-top: 0.2rem;
+  font: 400 0.78rem var(--font);
+  letter-spacing: 0;
+  text-transform: none;
+  color: #b6ada0;
+}
+html body #settingsModal .st-switch {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  flex: none !important;
+  position: relative !important;
+  width: 2.7rem !important;
+  height: 1.45rem !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(196, 190, 168, 0.35) !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+html body #settingsModal .st-switch::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 2px !important;
+  left: 2px !important;
+  width: calc(1.45rem - 6px) !important;
+  height: calc(1.45rem - 6px) !important;
+  border-radius: 50% !important;
+  background: #e9e1cf !important;
+  transform: none !important;
+}
+html body #settingsModal .st-switch:checked { background: #9ccc5a !important; border-color: #9ccc5a !important; }
+html body #settingsModal .st-switch:checked::after { transform: translateX(1.2rem) !important; content: "" !important; }
+
+html body #settingsModal .theme-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
+  margin-top: 0.8rem !important;
+}
+html body #settingsModal .settings-profile-edit .mp-top { display: none; }
+html body #settingsModal .field { text-align: left; }
+
+@media (max-width: 860px) {
+  html body #settingsModal .sw-card {
+    grid-template-columns: 1fr !important;
+    justify-items: stretch !important;
+    padding: 4.2rem 1.2rem 2.5rem !important;
+  }
+  html body #settingsModal .sw-card::before { min-height: 220px; }
+  html body #settingsModal .st-view,
+  html body #settingsModal .ol-page-title { text-align: left; }
+  html body #settingsModal .st-row { justify-content: flex-start !important; }
+}

@@ -1,0 +1,25 @@
+/* no-bg-photo.css — remove the war / chess background photo.
+   Load last (after style.css / settings.css / themes.css). */
+
+.atmosphere .war-video,
+.atmosphere #warImage,
+.atmosphere img.war-video {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+.atmosphere,
+body.atmosphere,
+html body .atmosphere {
+  background: #0e0c0a !important;
+  background-image: none !important;
+}
+
+.atmosphere .video-overlay {
+  background:
+    radial-gradient(70% 50% at 50% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 65%),
+    radial-gradient(55% 45% at 90% 80%, rgba(123, 179, 66, 0.12), transparent 60%),
+    radial-gradient(50% 40% at 10% 70%, rgba(79, 143, 232, 0.1), transparent 55%),
+    linear-gradient(180deg, rgba(12, 10, 8, 0.2) 0%, rgba(12, 10, 8, 0.55) 100%) !important;
+}

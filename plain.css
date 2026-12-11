@@ -1,0 +1,49 @@
+/* plain.css — no visible buttons anywhere. Every button is plain text; the chosen one is shown in the theme colour.
+   Loaded LAST (after the inline <style>). The :not(#pl-a)… bits only raise specificity so old !important rules lose. */
+
+/* ---------- every button: plain words ---------- */
+html body button:not(.theme):not(.ps-btn):not(#board button):not(#pl-a):not(#pl-b):not(#pl-c):not(#pl-d) {
+  background: none !important; background-image: none !important;
+  border: 0 !important; border-radius: 0 !important;
+  box-shadow: none !important; text-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: #f1e9d6 !important;
+}
+html body button:not(.theme):not(.ps-btn):not(#board button):not(#pl-a):not(#pl-b):not(#pl-c):not(#pl-d):hover {
+  background: none !important; box-shadow: none !important; transform: none !important; color: #fff !important;
+}
+html body button:not(.theme):not(.ps-btn):not(#board button):not(#pl-a):not(#pl-b):not(#pl-c):not(#pl-d):is(.active, .on, .open, [aria-pressed="true"]) {
+  background: none !important; box-shadow: none !important; color: var(--accent) !important;
+}
+html body button.danger:not(#board button):not(#pl-a):not(#pl-b):not(#pl-c):not(#pl-d) { color: #f0a898 !important; }
+html body button:disabled:not(#board button):not(#pl-a):not(#pl-b):not(#pl-c):not(#pl-d) { opacity: 0.45 !important; }
+
+/* ---------- Settings: no boxes, no cards, no switches ---------- */
+html body #settingsModal .st-row:not(#pl-a):not(#pl-b):not(#pl-c):not(#pl-d),
+html body #settingsModal .st-toggle:not(#pl-a):not(#pl-b):not(#pl-c):not(#pl-d) {
+  background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  transform: none !important; padding-left: 0 !important; padding-right: 0 !important;
+}
+html body #settingsModal .st-row:hover i { transform: none !important; }
+
+/* the on/off switch becomes the plain word "On" / "Off" */
+html body #settingsModal .st-switch:not(#pl-a):not(#pl-b):not(#pl-c):not(#pl-d) {
+  appearance: none; -webkit-appearance: none; width: auto; height: auto; min-width: 2.2rem; text-align: right;
+  background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+}
+html body #settingsModal .st-switch:not(#pl-a):not(#pl-b):not(#pl-c):not(#pl-d)::after {
+  content: "Off"; position: static; display: block; width: auto; height: auto; transform: none !important;
+  background: none; box-shadow: none; border-radius: 0;
+  font: 600 0.8rem var(--display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft, #bbb);
+}
+html body #settingsModal .st-switch:checked:not(#pl-a):not(#pl-b):not(#pl-c):not(#pl-d)::after { content: "On"; color: var(--accent); transform: none !important; }
+
+/* piece picker: keep the piece previews, drop the card around each one */
+html body .ps-btn:not(#pl-a):not(#pl-b):not(#pl-c):not(#pl-d) {
+  background: none !important; border: 0 !important; border-radius: 0 !important;
+  box-shadow: none !important; transform: none !important;
+}
+html body .ps-btn.active .ps-name:not(#pl-a):not(#pl-b):not(#pl-c):not(#pl-d) { color: var(--accent) !important; }
+html body .ps-btn:hover .ps-name:not(#pl-a):not(#pl-b):not(#pl-c):not(#pl-d) { color: #fff; }
+
+@media (prefers-reduced-motion: reduce) { html body button { transition: none !important; } }

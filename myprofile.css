@@ -1,0 +1,49 @@
+/* myprofile.css — Profile tab, custom avatars, player card. Load after fullpage.css / themes.css. */
+
+/* photo avatar (header, editor, friend rows, card, player bars) */
+.has-photo { background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; color: transparent !important; font-size: 0 !important; }
+.has-photo svg { display: none !important; }
+
+/* editor */
+#olPanel-profile .sw-title:first-child { margin-top: 1.1rem; }
+.mp-top { display: flex; align-items: center; gap: 0.9rem; margin: 1.1rem 0 0.2rem; }
+.mp-preview { width: 4.2rem; height: 4.2rem; font-size: 1.7rem; }
+.mp-who { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.mp-who b { font: 700 1.05rem var(--display); color: #f4e8d4; overflow: hidden; text-overflow: ellipsis; }
+.mp-who span { font-size: 0.72rem; color: var(--muted); }
+
+.mp-count { float: right; letter-spacing: 0; font-family: var(--mono); }
+.mp-field { height: auto; padding: 0.55rem 0.8rem; }
+.mp-field textarea, .mp-field select {
+  flex: 1; width: 100%; border: 0; outline: 0; background: transparent; color: var(--ink);
+  font: 500 0.9rem var(--font); resize: none;
+}
+.mp-field select option { background: #1a1510; color: #eee; }
+#olPanel-profile .start-button { margin-top: 0.4rem; }
+#mpMsg.err { color: #f0a898; }
+
+/* friend rows are clickable */
+.friend-open { cursor: pointer; }
+.friend-open:hover span:last-child { text-decoration: underline; text-underline-offset: 4px; }
+
+/* player card */
+.player-card {
+  position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 1rem;
+  background: rgba(0,0,0,.6); backdrop-filter: blur(4px);
+}
+.player-card.hidden { display: none; }
+.pc-box {
+  width: min(360px, 100%); padding: 1.6rem 1.4rem 1.2rem; text-align: center;
+  border-radius: 16px; border: 1px solid var(--panel-border, rgba(196,190,168,.25));
+  background:
+    radial-gradient(120% 70% at 50% -12%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 62%),
+    linear-gradient(180deg, color-mix(in srgb, var(--tone, #14110e) 90%, #fff 4%), var(--tone, #14110e));
+  box-shadow: 0 40px 90px rgba(0,0,0,.8);
+}
+.pc-avatar { width: 5rem; height: 5rem; margin: 0 auto 0.7rem; font-size: 2rem; }
+.pc-box h3 { margin: 0; font: 700 1.2rem var(--display); color: #f4e8d4; }
+.pc-country { margin: 0.3rem 0 0; font-size: 0.82rem; color: var(--ink-soft); }
+.pc-country.hidden { display: none; }
+.pc-bio { margin: 0.7rem 0 1rem; font-size: 0.85rem; line-height: 1.45; color: var(--ink-soft); overflow-wrap: anywhere; }
+.pc-stats { padding: 0; }
+.pc-actions { display: flex; justify-content: center; gap: 0.6rem; margin-top: 1.1rem; }

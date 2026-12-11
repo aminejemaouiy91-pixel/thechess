@@ -1,0 +1,142 @@
+/* online.css — time-control chips, quick play, clock states */
+.tc-chips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 8px 0 12px;
+}
+.tc-chips button {
+  padding: 10px 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  font: inherit;
+  letter-spacing: 0.04em;
+  border-radius: 4px;
+  cursor: pointer;
+  line-height: 1.2;
+}
+.tc-chips button small {
+  display: block;
+  font-size: 0.62em;
+  opacity: 0.6;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.tc-chips button.active {
+  background: rgba(212, 175, 90, 0.22);
+  border-color: #d4af5a;
+}
+.quick-play-status {
+  margin: 8px 0 0;
+  font-size: 0.85em;
+  opacity: 0.75;
+  min-height: 1.2em;
+}
+#quickPlayBtn.searching {
+  opacity: 0.85;
+}
+
+/* clocks */
+.clock.ticking {
+  outline: 1px solid rgba(212, 175, 90, 0.8);
+  outline-offset: 2px;
+}
+.clock.low {
+  color: #ff6b57;
+}
+.clock.low.ticking {
+  animation: clockPulse 1s steps(2, end) infinite;
+}
+@keyframes clockPulse {
+  50% { opacity: 0.6; }
+}
+
+/* auth modal */
+#authModal .hidden { display: none !important; }
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 10px 0 14px;
+}
+.auth-tabs button {
+  padding: 10px 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  font: inherit;
+  letter-spacing: 0.06em;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.auth-tabs button.active {
+  background: rgba(212, 175, 90, 0.22);
+  border-color: #d4af5a;
+}
+.auth-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 10px;
+}
+.auth-error {
+  min-height: 1.3em;
+  margin: 2px 0 10px;
+  font-size: 0.85em;
+  color: #ff8a78;
+}
+.auth-error.ok {
+  color: #9fd89f;
+}
+.auth-card .text-btn {
+  display: block;
+  margin: 8px auto 0;
+}
+
+/* ---------- rating categories (Bullet / Blitz / Rapid) ---------- */
+.cat-tabs {
+  display: flex;
+  gap: 0.2rem;
+  margin: 0.4rem 0 0.3rem;
+}
+.cat-tabs button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.35rem 0.6rem;
+  border: 0;
+  background: none;
+  color: var(--ink-soft, #bbb);
+  font: 600 0.72rem var(--display, inherit);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.cat-tabs button small {
+  font: 500 0.72rem var(--mono, monospace);
+  letter-spacing: 0;
+  opacity: 0.8;
+}
+.cat-tabs button:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.cat-tabs button.active {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+.ol-ratings {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 0.5rem;
+}
+.end-rating {
+  margin: -0.4rem 0 1rem;
+  font: 700 0.9rem var(--mono, monospace);
+  color: var(--accent);
+}
+.end-rating:empty { display: none; }

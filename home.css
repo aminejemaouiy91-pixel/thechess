@@ -1,0 +1,77 @@
+/* home.css — start page (Online + Offline side by side) and the Settings page.
+   Load AFTER online-ui.css. */
+
+/* ---------- start page ---------- */
+.landing { padding-top: 5.5rem; padding-bottom: 2.5rem; }
+.landing-inner.home-wide { max-width: 960px; }
+.landing-inner.home-wide .brand.large { margin-bottom: 1.2rem; }
+.landing-inner.home-wide h1 {
+  font-size: clamp(2rem, 5.2vw, 2.9rem);
+  margin-bottom: 1.6rem;
+}
+
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+@media (max-width: 760px) {
+  .home-cards { grid-template-columns: 1fr; }
+}
+
+.home-card {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  padding: 1.35rem 1.3rem 1.25rem;
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 220, 160, 0.06);
+  overflow: visible;
+}
+.home-card-title {
+  font: 700 1.25rem var(--display);
+  letter-spacing: 0.04em;
+  color: #f8f0e0;
+}
+.home-card-sub {
+  margin: 0.2rem 0 1rem;
+  color: var(--ink-soft);
+  font-style: italic;
+  font-size: 0.95rem;
+}
+.home-card .option-group { margin-top: 1rem; }
+.home-card .option-group:first-of-type { margin-top: 0; }
+.home-card .start-button { margin-top: 1.2rem; }
+.home-card #quickPlayBtn { margin-top: 0.4rem; }
+.home-card .tc-chips { margin: 0.4rem 0 0.8rem; }
+.home-card .cat-tabs { margin-left: -0.6rem; }
+.home-mini-title {
+  margin-top: 1.1rem;
+  font: 600 0.62rem var(--display);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.home-card .profile-list { margin-top: 0.3rem; }
+.home-card .text-btn { margin-top: 0.8rem; padding: 0; text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- friends page (was Online) ---------- */
+.ol-page-title {
+  font: 700 1.3rem var(--display);
+  letter-spacing: 0.04em;
+  color: #f8f0e0;
+  margin-bottom: 1.1rem;
+}
+:is(#profileModal, #settingsModal) .sw-card > .ol-page-title { width: min(560px, 100%); }
+#profileModal .ol-tabs { display: grid; grid-template-columns: repeat(2, 1fr); }
+
+/* ---------- settings page ---------- */
+#settingsModal .settings-profile-edit { margin-top: 1.6rem; }
+#settingsModal .settings-profile-edit .mp-top { margin-bottom: 0.8rem; }
+#settingsModal .settings-section { margin-top: 2rem; }
+#settingsModal .settings-section .theme-grid { margin-top: 0.6rem; }
+#settingsModal .settings-loggedout .start-button { margin-top: 0.6rem; }
+#settingsModal .settings-loggedout.hidden,
+#settingsModal #settingsProfile.hidden { display: none !important; }

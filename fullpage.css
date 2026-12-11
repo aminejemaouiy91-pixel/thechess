@@ -1,0 +1,121 @@
+/* fullpage.css — Online and Log in open as whole pages; their buttons are plain words. Loaded last. */
+
+/* ---------- whole page ---------- */
+:is(#profileModal, #settingsModal), #authModal {
+  display: block;
+  padding: 0;
+  overflow-y: auto;
+  background:
+    radial-gradient(90% 50% at 50% -10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%),
+    #0e0a07;
+  backdrop-filter: none;
+  z-index: 40;
+}
+:is(#profileModal, #settingsModal).hidden, #authModal.hidden { display: none !important; }
+:is(#profileModal, #settingsModal) .sw-card, #authModal .sw-card {
+  width: 100%;
+  max-width: none;
+  min-height: 100%;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+  animation: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4.2rem 1.2rem 3rem;
+}
+:is(#profileModal, #settingsModal) .sw-card::before, #authModal .sw-card::before { display: none; }
+:is(#profileModal, #settingsModal) .sw-card > :not(.sw-close) { width: min(560px, 100%); }
+#authModal .sw-card > :not(.sw-close) { width: min(440px, 100%); }
+:is(#profileModal, #settingsModal) .ol-head, :is(#profileModal, #settingsModal) .ol-stats, :is(#profileModal, #settingsModal) .ol-tabs, :is(#profileModal, #settingsModal) .ol-panels { padding-left: 0; padding-right: 0; }
+:is(#profileModal, #settingsModal) .ol-tabs { margin-left: 0; margin-right: 0; }
+:is(#profileModal, #settingsModal) .ol-panels { overflow: visible; flex: none; }
+#authModal.auth-sw, #authModal .auth-sw { padding-left: 1.2rem; padding-right: 1.2rem; }
+
+/* ---------- "← Back" as plain text ---------- */
+:is(#profileModal, #settingsModal) .sw-close, #authModal .sw-close {
+  position: fixed;
+  top: 0.9rem; left: 1.1rem; right: auto;
+  width: auto; height: auto;
+  padding: 0.3rem 0.2rem;
+  border-radius: 0;
+  background: none;
+  font-size: 0;
+  transform: none;
+}
+:is(#profileModal, #settingsModal) .sw-close::after, #authModal .sw-close::after {
+  content: "← Back";
+  font: 600 0.72rem var(--display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+:is(#profileModal, #settingsModal) .sw-close:hover, #authModal .sw-close:hover { background: none; transform: none; }
+:is(#profileModal, #settingsModal) .sw-close:hover::after, #authModal .sw-close:hover::after { color: #fff; text-decoration: underline; text-underline-offset: 5px; }
+
+/* ---------- every button = plain words ---------- */
+:is(:is(#profileModal, #settingsModal), #authModal) :is(
+  .start-button, .tc-chips button, .auth-tabs button, .sw-ghost, .text-btn, .text-btn.small,
+  .mini-play, .mini-accept, .mini-decline, .field-eye
+),
+:is(:is(#profileModal, #settingsModal), #authModal) :is(
+  .start-button, .tc-chips button, .auth-tabs button, .sw-ghost, .text-btn, .text-btn.small,
+  .mini-play, .mini-accept, .mini-decline, .field-eye
+):hover {
+  width: auto;
+  min-height: 0;
+  min-width: 0;
+  padding: 0.35rem 0.6rem;
+  margin-top: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  filter: none;
+  transform: none;
+  text-shadow: none;
+  color: var(--ink-soft);
+  font: 600 0.72rem var(--display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+:is(:is(#profileModal, #settingsModal), #authModal) :is(
+  .start-button, .tc-chips button, .auth-tabs button, .sw-ghost, .text-btn, .text-btn.small,
+  .mini-play, .mini-accept, .mini-decline, .field-eye
+):hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+:is(:is(#profileModal, #settingsModal), #authModal) :is(.tc-chips button, .auth-tabs button).active {
+  color: #fff;
+  background: none;
+  box-shadow: none;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+:is(:is(#profileModal, #settingsModal), #authModal) .tc-chips button small { display: block; margin-top: 2px; font: 500 0.55rem var(--font); letter-spacing: 0.12em; opacity: 0.6; }
+:is(:is(#profileModal, #settingsModal), #authModal) .start-button.compact { padding: 0.35rem 0.6rem; }
+:is(#profileModal, #settingsModal) .online-sw .start-button, #authModal .auth-sw .start-button { width: auto; min-height: 0; padding: 0.35rem 0.6rem; margin: 0; }
+:is(#profileModal, #settingsModal) .tc-chips { display: flex; flex-wrap: wrap; gap: 0.2rem; }
+
+/* tab bars / containers lose their boxes */
+#authModal .auth-tabs { display: flex; justify-content: center; gap: 0.4rem; padding: 0; background: none; border: 0; }
+#authModal .auth-body { display: flex; flex-direction: column; }
+#authModal .auth-body > .start-button, #authModal .auth-body > .sw-ghost, #authModal .auth-body > .text-btn { align-self: center; }
+:is(#profileModal, #settingsModal) .ol-tabs button { font-size: 0.72rem; }
+:is(#profileModal, #settingsModal) .ol-panel > .start-button { align-self: flex-start; }
+:is(#profileModal, #settingsModal) .ol-panel { display: flex; flex-direction: column; }
+:is(#profileModal, #settingsModal) .ol-panel.hidden { display: none; }
+:is(#profileModal, #settingsModal) .add-row { align-items: center; }
+:is(#profileModal, #settingsModal) .mini-btn-group { display: inline-flex; gap: 0.2rem; }
+
+/* red tint only on hover for decline */
+:is(:is(#profileModal, #settingsModal), #authModal) .mini-decline:hover { color: #f0a898; }
